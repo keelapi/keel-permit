@@ -110,7 +110,14 @@ v25 keeps every v24 profile and adds the three synthetic Aidbox healthcare seman
 - `AI Permit-to-Reschedule-Appointment` (`AI-PTRA`);
 - `AI Permit-to-Release-Records` (`AI-PTRR`).
 
-Its `semantic_registry_version` is v23. v24 stays published and byte-identical; consumers SHOULD pin v25.
+Its `semantic_registry_version` is v23. v24 stays published and byte-identical.
+
+v26 keeps every v25 profile in content and order and adds what registry-driven rendering needs:
+- every profile and fallback carries an `acronym`, matching `^AI-P(T[A-Z]{1,6}|-[A-Z]{2,4})?$`. Non Permit-to titles use the `AI-P-` form (`AI-P-RS` realtime session, `AI-P-SIP`), and the fallbacks use `AI-P`. A profile that aliases an owner's title (`TITLE_ALIAS_ALLOWLIST`) shares that owner's acronym; no other profiles may share one;
+- every profile and fallback carries `change_fields`: explicit stages (`observed_before`, `authorized`, `expected_after`, `observed_after`, `provider_attested_after`) naming the profile's own fact pointers. An empty list means no specified change mapping. Predicted values are `expected_after`, never observed;
+- one new profile, `sip.r1` (`AI Permit — SIP`, `AI-P-SIP`). The signed selector registry has no SIP entry, so a historical unclassified record cannot acquire a SIP title from unsigned metadata.
+
+Its `semantic_registry_version` stays v23. v25 stays published and byte-identical; consumers SHOULD pin v26.
 
 ## 5. Historical and fallback behavior
 
