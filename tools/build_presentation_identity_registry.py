@@ -42,10 +42,25 @@ def validate_identity_collisions(registry: dict) -> None:
         if title:
             by_title.setdefault(title, set()).add(profile_id)
 
+    # Allowlisted semantic aliases of one title may share that title's
+    # acronym (v26 requires an acronym on every profile). Only the exact
+    # allowlisted set may share it, and only when they share that title.
+    titles_by_profile = {
+        profile["presentation_profile_id"]: profile.get("customer_title")
+        for profile in registry["profiles"]
+    }
+
+    def _is_allowlisted_alias_set(profile_ids: set[str]) -> bool:
+        titles = {titles_by_profile.get(profile_id) for profile_id in profile_ids}
+        if len(titles) != 1:
+            return False
+        (title,) = titles
+        return TITLE_ALIAS_ALLOWLIST.get(title) == frozenset(profile_ids)
+
     acronym_collisions = {
         value: sorted(profile_ids)
         for value, profile_ids in by_acronym.items()
-        if len(profile_ids) > 1
+        if len(profile_ids) > 1 and not _is_allowlisted_alias_set(profile_ids)
     }
     if acronym_collisions:
         raise RuntimeError(f"Presentation acronym collisions: {acronym_collisions}")

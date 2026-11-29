@@ -3,6 +3,7 @@
 
 import copy
 
+import build_presentation_registry_v26 as v26_builder
 from build_presentation_acronym_registry import (
     V23,
     V24,
@@ -147,11 +148,91 @@ def check_v25() -> None:
     )
 
 
+def check_v26() -> None:
+    registry = load("presentation_registry/v26.json")
+    v26_builder.validate_v26(registry)
+
+    # The committed bytes are exactly what the builder produces from v25.
+    assert registry == v26_builder.build_registry(), "v26.json must match build_presentation_registry_v26"
+    assert load("presentation_registry/v26.schema.json") == v26_builder.build_schema(), "v26 schema drifted"
+
+    # v26 keeps every v25 profile in order, adds acronyms and change_fields, and appends SIP.
+    v25 = load("presentation_registry/v25.json")
+    assert len(registry["profiles"]) == len(v25["profiles"]) + 1
+    for old, new_profile in zip(v25["profiles"], registry["profiles"][: len(v25["profiles"])], strict=True):
+        stripped = {k: v for k, v in new_profile.items() if k != "change_fields"}
+        if old.get("acronym") is None:
+            stripped.pop("acronym")
+        assert stripped == old, new_profile["presentation_profile_id"]
+    assert registry["profiles"][-1]["presentation_profile_id"] == "sip.r1"
+    unchanged = (
+        "allowed_leading_fields",
+        "allowed_evidence_sections",
+        "human_artifact_contract",
+        "semantic_registry_version",
+    )
+    for key in unchanged:
+        assert registry[key] == v25[key], key
+
+    # An allowlisted alias may share its owner's acronym (v26 passes above);
+    # any other duplicate acronym still fails.
+    non_alias = copy.deepcopy(registry)
+    target = next(p for p in non_alias["profiles"] if p["presentation_profile_id"] == "sip.r1")
+    target["acronym"] = "AI-PTRP"
+    expect_failure(
+        v26_builder.validate_v26, non_alias, "acronym collisions", "A non-alias duplicate acronym must fail v26"
+    )
+
+    # An alias sharing a different (non-owner) acronym fails.
+    wrong_owner = copy.deepcopy(registry)
+    alias = next(p for p in wrong_owner["profiles"] if p["presentation_profile_id"] == "permit_to_refund_payment.r1")
+    alias["acronym"] = "AI-PTZZ"
+    expect_failure(
+        v26_builder.validate_v26,
+        wrong_owner,
+        "must share its owner's acronym",
+        "An alias must share its owner's acronym",
+    )
+
+    # A partial alias set (a third profile joins the shared acronym) fails.
+    partial = copy.deepcopy(registry)
+    extra = next(p for p in partial["profiles"] if p["presentation_profile_id"] == "realtime_session.r1")
+    extra["acronym"] = "AI-PTRP"
+    expect_failure(v26_builder.validate_v26, partial, "acronym collisions", "Only the exact alias set may share")
+
+    # Every profile and fallback needs an acronym in v26.
+    missing = copy.deepcopy(registry)
+    missing["profiles"][0].pop("acronym")
+    expect_failure(v26_builder.validate_v26, missing, "does not match", "A missing acronym must fail v26")
+
+
+def check_alias_rule_on_v22() -> None:
+    """The alias exception doesn't loosen earlier registries: aliases there carry no shared acronym."""
+
+    registry = load("presentation_registry/v22.json")
+    shared = copy.deepcopy(registry)
+    for profile in shared["profiles"]:
+        if profile["presentation_profile_id"] in ("calendar_event_create.r1", "calendar_event_create_gateway.r1"):
+            profile["acronym"] = "AI-PTCCE"
+    validate_identity_collisions(shared)  # the exact allowlisted alias set may share
+    shared_other = copy.deepcopy(shared)
+    shared_other["profiles"][0]["acronym"] = "AI-PTCCE"
+    if shared_other["profiles"][0]["presentation_profile_id"] not in (
+        "calendar_event_create.r1",
+        "calendar_event_create_gateway.r1",
+    ):
+        expect_failure(
+            validate_identity_collisions, shared_other, "acronym collisions", "A non-alias joining the share must fail"
+        )
+
+
 def main() -> None:
     check_v22()
     check_v23()
     check_v24()
     check_v25()
+    check_v26()
+    check_alias_rule_on_v22()
 
 
 if __name__ == "__main__":
