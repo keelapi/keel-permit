@@ -8,6 +8,14 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ### Added
 
+- Add presentation registry v26 (`presentation_registry/v26.json` and its schema), for keel-verifier 3.38.0's registry-driven Permit output. It keeps every v25 profile and:
+  - requires an `acronym` on every profile and fallback, with the pattern widened to `^AI-P(T[A-Z]{1,6}|-[A-Z]{2,4})?$` (`AI-P-RS`, `AI-P-SIP`, fallbacks `AI-P`);
+  - adds `change_fields` with explicit before/authorized/after stages to every profile (non-empty for 9);
+  - adds the SIP profile `sip.r1`.
+
+  `semantic_registry_version` stays v23. v25 is unchanged.
+- Presentation identity check: an allowlisted alias of an owner's title (`TITLE_ALIAS_ALLOWLIST`) may now share the owner's acronym. Any other duplicate acronym still fails.
+
 - `spec/canonical-json.md` §14 defines request canonicalization `v6`, which the Keel Issuer uses for every Permit first bound at `v5`-`v8`. It is RFC 8785 / JCS with volatile and credential keys stripped from the top level of the body only. §14 also covers version selection, the fact that the version is unsigned in `v5`-`v8` (with what a verifier may accept and must report), and a test vector. §3.1 and §3.2 now say how deep each version strips. A new §3.2.1 documents the MCP `params.arguments.idempotency_key` exception in `v1` and `v5`. §3.3 versions by `binding_request_canonical_version` rather than by function name.
 - The v3 generate-text template shows the provider in words with the `code` format ("on Anthropic"), as keel-dashboard did.
 - Presentation registry v25 titles the Aidbox mailing-address update "AI Permit-to-Update-Patient-Mailing-Address" (AI-PTUPMA), as the owner approved on 2026-11-16. The two other Aidbox titles are unchanged.

@@ -1601,6 +1601,16 @@
       "id": "keel.permit.stripe_payout_account_change_exact_facts.v1.test_vectors",
       "path": "fact_profiles/test-vectors/stripe-payout-account-change-v1.json",
       "sha256": "1673d9caa9bba7ce0a96886e273a1adb7380a0acc23f9b02bce541a3d576752a"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v26",
+      "path": "presentation_registry/v26.json",
+      "sha256": "ac3961e66f5237c29e41936a3b6c43c2a20a7531aa04b4f1b9fc3e765adba0a3"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v26.schema",
+      "path": "presentation_registry/v26.schema.json",
+      "sha256": "98a68ee5c379f3a422144a73da551b2371782eecf145b2ff37d0971ca057cef8"
     }
   ]
 }
