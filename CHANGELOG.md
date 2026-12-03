@@ -6,6 +6,10 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ## Unreleased
 
+- No unreleased changes.
+
+## [1.25.0] — 2026-12-03
+
 ### Added
 
 - Add the `verifier-claims.v9` identity-provider approval claim
