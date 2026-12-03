@@ -4913,6 +4913,27 @@ def validate_claim_contracts() -> None:
         raise ContractFailure("claim_registry/v8.json must add only MCP review journey")
     if any(set(claim.get("verdict_enum", [])) != VERDICTS for claim in v8_claims):
         raise ContractFailure("claim_registry/v8.json changed a claim verdict enum")
+    claims_v9 = load_json("claim_registry/v9.json")
+    extension_v9 = claims_v9.get("extends")
+    if not isinstance(extension_v9, dict):
+        raise ContractFailure("claim_registry/v9.json must pin v8")
+    if extension_v9.get("artifact_id") != "keel.verifier_claim_registry.v8":
+        raise ContractFailure("claim_registry/v9.json extends the wrong artifact")
+    if extension_v9.get("version") != claims_v8.get("version"):
+        raise ContractFailure("claim_registry/v9.json extends the wrong version")
+    if extension_v9.get("sha256") != _sha256_file(
+        ROOT / "claim_registry/v8.json"
+    ).removeprefix("sha256:"):
+        raise ContractFailure("claim_registry/v9.json has a stale base digest")
+    if set(claims_v9.get("verdict_enum", [])) != VERDICTS:
+        raise ContractFailure("claim_registry/v9.json changed the stable verdict enum")
+    v9_claims = claims_v9.get("claims")
+    if not isinstance(v9_claims, list) or {
+        claim.get("name") for claim in v9_claims if isinstance(claim, dict)
+    } != {"permit.idp_approval.v1"}:
+        raise ContractFailure("claim_registry/v9.json must add only IdP approval")
+    if any(set(claim.get("verdict_enum", [])) != VERDICTS for claim in v9_claims):
+        raise ContractFailure("claim_registry/v9.json changed a claim verdict enum")
         if not claim.get("does_not_establish"):
             raise ContractFailure(
                 f"{claim.get('name')} lacks a claim-level evidence ceiling"

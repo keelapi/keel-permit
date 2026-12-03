@@ -8,6 +8,11 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ### Added
 
+- Add the `verifier-claims.v9` identity-provider approval claim
+  (`permit.idp_approval.v1`) and its explicit evidence limits. Its registry
+  extends the immutable v8 artifact and is byte-identical to the v9 registry
+  keel-verifier has shipped since 3.38.0, which this repository had not yet
+  published.
 - Add presentation registry v26 (`presentation_registry/v26.json` and its schema), for keel-verifier 3.38.0's registry-driven Permit output. It keeps every v25 profile and:
   - requires an `acronym` on every profile and fallback, with the pattern widened to `^AI-P(T[A-Z]{1,6}|-[A-Z]{2,4})?$` (`AI-P-RS`, `AI-P-SIP`, fallbacks `AI-P`);
   - adds `change_fields` with explicit before/authorized/after stages to every profile (non-empty for 9);
