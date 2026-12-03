@@ -12,6 +12,17 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ### Added
 
+- Add the Stripe payout-account change exact action,
+  `stripe.external_account.create`: attaching a tokenized bank account to a
+  Stripe Connect connected account and making it the default payout
+  destination for its currency. The call moves no money; it changes where
+  later payouts go. Semantic registry v24 and fact profiles v21 keep every
+  v23 entry and v20 profile unchanged and add one selector and one profile.
+  The new `schemas/stripe-payout-account-change-exact-facts-v1.schema.json`
+  carries no routing or account number, only last-4 digits, country,
+  currency and commitments. `tools/build_stripe_payout_account_change_registries.py`
+  rebuilds the files deterministically, and
+  `tools/check_stripe_payout_account_change_contract.py` guards them.
 - Add the `verifier-claims.v9` identity-provider approval claim
   (`permit.idp_approval.v1`) and its explicit evidence limits. Its registry
   extends the immutable v8 artifact and is byte-identical to the v9 registry
