@@ -116,6 +116,19 @@ DEMO_FLAGS = {
     "shippo_test_token": False,
     "stripe_livemode": True,
 }
+#: String pins a live account replaces: name -> (demo const, live schema, live example).
+DEMO_PINNED_VALUES = {
+    # Collections and insurance notices name a jurisdiction; the demo pin is a
+    # placeholder that no real notice can carry, so live requires an ISO 3166 code.
+    "jurisdiction": (
+        "DEMO-NOT-A-REAL-JURISDICTION",
+        {"type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"},
+        "US-CA",
+    ),
+    # HubSpot account-info accountType: a live portal is STANDARD; SANDBOX and
+    # DEVELOPER_TEST portals are not live accounts.
+    "provider_account_type": ("DEVELOPER_TEST", {"enum": ["STANDARD"]}, "STANDARD"),
+}
 #: Demo template identifiers that a live tenant replaces with its own.
 DEMO_TEMPLATE_FIELDS = ("criteria_pack_id", "terms_template_id")
 BOUNDED_IDENTIFIER = {
@@ -327,6 +340,15 @@ def _widen_definition(definition: dict[str, Any], *, profile_id: str, version: s
         properties["environment"] = {"enum": ["dedicated_demo", PROVIDER_LIVE]}
         live["environment"] = {"const": PROVIDER_LIVE}
         sandbox["environment"] = pinned
+    for name, (demo_value, live_schema, _example) in DEMO_PINNED_VALUES.items():
+        if name not in properties:
+            continue
+        pinned = properties[name]
+        if pinned != {"const": demo_value}:
+            raise SystemExit(f"{name} is not pinned to its demo value: {pinned}")
+        properties[name] = {"type": "string"}
+        live[name] = copy.deepcopy(live_schema)
+        sandbox[name] = pinned
     for name in DEMO_TEMPLATE_FIELDS:
         if name in properties:
             sandbox[name] = properties[name]
@@ -504,6 +526,9 @@ def _to_live(facts: dict[str, Any]) -> dict[str, Any]:
             value[name] = live_value
     if "environment" in value:
         value["environment"] = PROVIDER_LIVE
+    for name, (_demo_value, _live_schema, example) in DEMO_PINNED_VALUES.items():
+        if name in value:
+            value[name] = example
     return value
 
 
@@ -531,6 +556,20 @@ def build_vectors(rows: list[tuple[str, str, str, dict[str, Any]]]) -> str:
                     "facts": contradictory,
                 }
             )
+        for name, (demo_value, _live_schema, _example) in DEMO_PINNED_VALUES.items():
+            if name in live:
+                kept = copy.deepcopy(live)
+                kept[name] = demo_value
+                cases.append(
+                    {
+                        "action": action,
+                        "schema": _v2_schema_path(family),
+                        "environment": "live",
+                        "valid": False,
+                        "reason": f"a live fact set cannot keep the demo value of {name}",
+                        "facts": kept,
+                    }
+                )
         mislabeled = copy.deepcopy(sandbox)
         mislabeled["version"] = definition["properties"]["version"]["const"]
         cases.append(

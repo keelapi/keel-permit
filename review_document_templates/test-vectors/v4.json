@@ -65,7 +65,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -205,7 +205,7 @@
             "text": "Pay the March invoice for the design agency."
           }
         },
-        "digest": "d0f034915f3b4b1010f3fba550465994ef10ed7917a84ef27b2a11e632bb7c1c",
+        "digest": "0a1a35ed402093a50884de67d7ddc09dcdc4c99cb68750e6a889cba1f85ae069",
         "missing_essential": [],
         "fact_provenance": {
           "provider_environment": "keel_checked",
@@ -284,7 +284,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -431,7 +431,7 @@
             "text": null
           }
         },
-        "digest": "719800cea7bfb19b37b974b2da5731648f7ec016b926e65039e4e0cdacf4503c",
+        "digest": "bff035f07988ccb063b12db701e1f42af05798f9794081f978c26f3d1352da55",
         "missing_essential": [
           "request_digest"
         ],
@@ -514,7 +514,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -654,7 +654,7 @@
             "text": null
           }
         },
-        "digest": "a23bd452ae723fd953cf68698f1ad1902e61c3faf1ef8d0ae344ef39dbaaab29",
+        "digest": "f4c39965e0788d7c8a8be0b70c748c554629e090dccd5bf2e161238778aeb81a",
         "missing_essential": [],
         "fact_provenance": {
           "provider_environment": "keel_checked",
@@ -734,7 +734,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -874,7 +874,7 @@
             "text": null
           }
         },
-        "digest": "6a7df7b6b46b26f7d47072415d5e168adbd560837d2b0f527c4f2a69501a719d",
+        "digest": "4b05e15b44b9752bc7ebb5a21b4735a4e1632e98c22622d0dfd81cbd0457e10e",
         "missing_essential": [],
         "fact_provenance": {
           "provider_environment": "keel_checked",
@@ -960,7 +960,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -1081,7 +1081,7 @@
             "text": "Release the visit summary to the patient's new clinic."
           }
         },
-        "digest": "3f5a296fe406d88ab20b68a1be7d41dbffdd81ae4bfe4b5a3e514be04f9b1b98",
+        "digest": "bcc5d98bab522e52bd876ad635fa708647e3d2c40d4abf5a9b82952338097e84",
         "missing_essential": [],
         "fact_provenance": {
           "request_commitment": "keel_checked",
@@ -1156,7 +1156,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -1295,7 +1295,7 @@
             "text": null
           }
         },
-        "digest": "44c613d8f8ab84b45b6ae2abcedba166f317838733fd99a1772481bfd38e9d24",
+        "digest": "3f2e82a67439bcd0486536b7c28d588c8891b108b74f1238f983b25eecf86bfc",
         "missing_essential": [],
         "fact_provenance": {
           "provider_environment": "keel_checked",
@@ -1368,7 +1368,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -1493,7 +1493,7 @@
             "text": null
           }
         },
-        "digest": "2817c91d4cd2435f3e82d73e31ef94674a13683eac3519e226aaef9b3c47bba4",
+        "digest": "56ca3ae3136b42e354851a3b545dd93c95cbca9d088523e2a7eca45752150d0b",
         "missing_essential": [],
         "fact_provenance": {
           "provider_environment": "keel_checked",
@@ -1588,7 +1588,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "generic.review.r1",
           "template_kind": "generic",
@@ -1780,7 +1780,7 @@
             "text": null
           }
         },
-        "digest": "6e39bf2566e3636ec90e6f5c98bbdfb341a1e562d5799dde30ed040b021b9bb2",
+        "digest": "0fc2758f762f451d3c5a540eace7f82f157e80f90e2aa5f80056c567d5e3b065",
         "missing_essential": [],
         "fact_provenance": {
           "provider_environment": "keel_checked",
@@ -1841,7 +1841,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "identity_group_access_grant.review.r2",
           "template_kind": "tailored",
@@ -1996,7 +1996,7 @@
             "text": null
           }
         },
-        "digest": "6dcdbbcfc5dfe46b45f958668d387babb1d0f68d372b9a442dfa995e3425d372",
+        "digest": "fad8b0570711e467cc05f411b39092b637b7284507a748901484264bf229c9e2",
         "missing_essential": [],
         "fact_provenance": {
           "target_user.display_name": "gateway_reported",
@@ -2049,7 +2049,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "identity_group_access_grant.review.r2",
           "template_kind": "tailored",
@@ -2204,7 +2204,7 @@
             "text": null
           }
         },
-        "digest": "eaa08e906f7fa056503c4427ddd3da4436b7e4dbf963cf33380a762964d884dd",
+        "digest": "45999ff3d7ad0878d902a63193682ba8574d9626938d3ddeaeda498c40b07930",
         "missing_essential": [
           "group.name"
         ],
@@ -2259,7 +2259,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000001",
           "template_id": "payment_execute.review.r1",
           "template_kind": "tailored",
@@ -2361,7 +2361,7 @@
             "text": null
           }
         },
-        "digest": "05b3945c7babcc9d781d422bfeb658ab3b2c67b281d08e520fc09c684eb6b4f0",
+        "digest": "52fccc22daf1fd8eaf05dc3ca904a44b743e979835936b328b5311f473b2678d",
         "missing_essential": [],
         "fact_provenance": {
           "amount_minor": "keel_checked",
@@ -2451,7 +2451,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000002",
           "template_id": "healthcare_records_release.review.r1",
           "template_kind": "tailored",
@@ -2643,7 +2643,7 @@
             "text": null
           }
         },
-        "digest": "e10bba03e99ce8b56487675b482e9d24cc512e803269a162c4357387d7b6112b",
+        "digest": "a9d73d7aad0d7b2e161a3a956a3e3b6f33ed5825975764fb4ee03e25146951e9",
         "missing_essential": [],
         "fact_provenance": {
           "request_digest": "keel_checked",
@@ -2744,7 +2744,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000002",
           "template_id": "healthcare_records_release.review.r1",
           "template_kind": "tailored",
@@ -2936,7 +2936,7 @@
             "text": null
           }
         },
-        "digest": "528f94c202667a133b919b2938aedea71a76c88f25b375c89e55e6b109d4ec5f",
+        "digest": "de330f81e128ff6a1fd64c7e9b7b960c04dae0f805f6b3d50e863261ffdc0212",
         "missing_essential": [
           "request_digest",
           "total_bytes"
@@ -3003,7 +3003,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000003",
           "template_id": "payment_refund.review.r1",
           "template_kind": "tailored",
@@ -3120,7 +3120,7 @@
             "text": null
           }
         },
-        "digest": "ec790f5da4e711c1735a1269eefb45f787c31b25914ed9198d207be996c5e7e0",
+        "digest": "d439c51a202f614e3defa9f13d69ea119b73ef05c5ae694c4e4b2d8e4d3501b3",
         "missing_essential": [],
         "fact_provenance": {
           "maximum_amount_minor": "keel_checked",
@@ -3186,7 +3186,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000004",
           "template_id": "payment_refund.review.r2",
           "template_kind": "tailored",
@@ -3330,7 +3330,7 @@
             "text": null
           }
         },
-        "digest": "af1f4ef20584de29276b11904030897f92a1629cef819009670d4d080d16d4ac",
+        "digest": "57fa297ab3f7891f41c87eac31f9360972abf24d2bcd393b466ed062464729a3",
         "missing_essential": [],
         "fact_provenance": {
           "amount_minor": "keel_checked",
@@ -3399,7 +3399,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000005",
           "template_id": "invoice_payment_execute.review.r1",
           "template_kind": "tailored",
@@ -3530,7 +3530,7 @@
             "text": null
           }
         },
-        "digest": "8e70f60d38fddb226c508eadc6c39c6c61ab00851bb7d6c88f62449de1dfb6da",
+        "digest": "ea304efc3d11a33c5e32310c984eab4be56bd6beaf7ce054ac45abb88a4c6c03",
         "missing_essential": [],
         "fact_provenance": {
           "amount_minor": "keel_checked",
@@ -3597,7 +3597,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000006",
           "template_id": "stripe_connect_transfer_send.review.r2",
           "template_kind": "tailored",
@@ -3734,7 +3734,7 @@
             "text": null
           }
         },
-        "digest": "33ec1871c7c5e13982c43e32cf3b8c50af04176dba2e484a1436e41dee010139",
+        "digest": "faff5ef7f80faa2e90a6e4231df3e244adbb5280ca4315b9f9180d0e6405c382",
         "missing_essential": [],
         "fact_provenance": {
           "amount_minor": "keel_checked",
@@ -3807,7 +3807,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000007",
           "template_id": "ledger_entry_record.review.r1",
           "template_kind": "tailored",
@@ -3953,7 +3953,7 @@
             "text": null
           }
         },
-        "digest": "69d366542c39401e346505b650e81def8ea01781a39225e8c9abebf32dbff969",
+        "digest": "cdc5bd33dd51dc9680aec81fe73c44655f348c204425d2b61784bd076ec778bb",
         "missing_essential": [],
         "fact_provenance": {
           "amount_minor": "keel_checked",
@@ -4023,7 +4023,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000008",
           "template_id": "payment_reconciliation_record.review.r1",
           "template_kind": "tailored",
@@ -4187,7 +4187,7 @@
             "text": null
           }
         },
-        "digest": "821fef86fec9434c1b83b1af053571204a536a0b8645eb9342f08a05e571ff8a",
+        "digest": "ae99c82089996f6e07d8e52398139f7540a349e26303bc0f044422d3a1a65c84",
         "missing_essential": [],
         "fact_provenance": {
           "expected_current_status": "keel_checked",
@@ -4257,7 +4257,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000009",
           "template_id": "customer_credit_issue.review.r1",
           "template_kind": "tailored",
@@ -4400,7 +4400,7 @@
             "text": null
           }
         },
-        "digest": "c696b2ee6c8da4e06371ed5c351905de82e6293c43d792c9a74fbad742a2390a",
+        "digest": "3a123058947cc63906bfc9151e9f04c695de187d12b5b96278027639d4682599",
         "missing_essential": [],
         "fact_provenance": {
           "amount_minor": "keel_checked",
@@ -4478,7 +4478,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000010",
           "template_id": "identity_group_access_remove.review.r2",
           "template_kind": "tailored",
@@ -4665,7 +4665,7 @@
             "text": null
           }
         },
-        "digest": "57d6ac802dc27278306dd7c45c8d55b5f10eeb5615a65c814a3a312ddc400090",
+        "digest": "01c3f493b5ba3bcb99a87335106ac4d16744199a3730a42a6d1e6186946bf4fa",
         "missing_essential": [],
         "fact_provenance": {
           "current_membership": "keel_checked",
@@ -4740,7 +4740,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000011",
           "template_id": "identity_mfa_reset.review.r2",
           "template_kind": "tailored",
@@ -4871,7 +4871,7 @@
             "text": null
           }
         },
-        "digest": "1aee882da78ad9f575beead1b5db9ca2b43e332ec0b4ebb1e81ee1fa5db5db56",
+        "digest": "73c7af1e621d29317b5d2f9de9055d88147b158a1b9e9ba7edb7005211a1b601",
         "missing_essential": [],
         "fact_provenance": {
           "enrolled_factor_count": "keel_checked",
@@ -4941,7 +4941,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000012",
           "template_id": "identity_sessions_revoke.review.r2",
           "template_kind": "tailored",
@@ -5072,7 +5072,7 @@
             "text": null
           }
         },
-        "digest": "f1cce949616fb9812a92180876eb4fbdf8949817b59995f5c9e6d6ebce02cf90",
+        "digest": "7b42c22f218bb93640914d6ee00331c5b73e1fb410ac863625bdebccbfaafa66",
         "missing_essential": [],
         "fact_provenance": {
           "session_revocation_scope": "keel_checked",
@@ -5143,7 +5143,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000013",
           "template_id": "identity_disable.review.r2",
           "template_kind": "tailored",
@@ -5295,7 +5295,7 @@
             "text": null
           }
         },
-        "digest": "434458210355f8669c64cb45e5b2346e87b84d89f4afd26e74b1ab327aa8243c",
+        "digest": "a65b3091c65ef5b0755e24c4af1d0273e4a9f8cc59020abed05f99957166a217",
         "missing_essential": [],
         "fact_provenance": {
           "current_user_status": "keel_checked",
@@ -5382,7 +5382,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000014",
           "template_id": "security_indicator_block.review.r2",
           "template_kind": "tailored",
@@ -5586,7 +5586,7 @@
             "text": null
           }
         },
-        "digest": "baed71073e1b0f87ce3caced487501bf7e8e42be9db20b03c78be8b6c2df4601",
+        "digest": "b012191289f39199d824a3e0e1fb0296778bf6c2f45527845e984434773d18e2",
         "missing_essential": [],
         "fact_provenance": {
           "indicator_type": "keel_checked",
@@ -5640,7 +5640,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000015",
           "template_id": "generate_text.review.r1",
           "template_kind": "tailored",
@@ -5727,7 +5727,7 @@
             "text": null
           }
         },
-        "digest": "b5d71e55eb7f2f6ce451ed6a727430465fb66d29e7cfee4df50e7b2ed4a906f6",
+        "digest": "6fe433b2d65235ae5f2ee8aae016610afbf9fb1e28af0e595d47e00184c91341",
         "missing_essential": [],
         "fact_provenance": {
           "model": "keel_checked",
@@ -5863,7 +5863,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "7d1f3c2a-4b5e-4f60-8a71-9c0d1e2f3a4b",
           "template_id": "identity_group_access_grant.review.r2",
           "template_kind": "tailored",
@@ -6018,7 +6018,7 @@
             "text": null
           }
         },
-        "digest": "7adc43e9291930d56d7c5bee197b0650ba427c807bc3bcc5f25aaeb506d3fffc",
+        "digest": "a4928d6f9f6c76c7669fb3772a4bf8fec23b5640d95db57a37a6838003c19eb6",
         "missing_essential": [],
         "fact_provenance": {
           "target_user.display_name": "gateway_reported",
@@ -6089,7 +6089,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000006",
           "template_id": "stripe_connect_transfer_send.review.r2",
           "template_kind": "tailored",
@@ -6226,7 +6226,7 @@
             "text": null
           }
         },
-        "digest": "b033a06e8368ee70c7ee3e31af11961df017c7ad86352e20d9dbbb84a31860c9",
+        "digest": "849700b88344362798c0c8ce82a6103fd4cc99ec4413a29949acbcd8226cb7a4",
         "missing_essential": [],
         "fact_provenance": {
           "amount_minor": "keel_checked",
@@ -6305,7 +6305,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000010",
           "template_id": "identity_group_access_remove.review.r2",
           "template_kind": "tailored",
@@ -6492,7 +6492,7 @@
             "text": null
           }
         },
-        "digest": "c9a9170d571baeef965fe88dec4d992f714094066bb746364248ccc842a8e0ce",
+        "digest": "1e5d0157606fd28359132d91c6bcb633e48e82e5e681a51a5e1fddd285afdb42",
         "missing_essential": [],
         "fact_provenance": {
           "current_membership": "keel_checked",
@@ -6567,7 +6567,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000011",
           "template_id": "identity_mfa_reset.review.r2",
           "template_kind": "tailored",
@@ -6698,7 +6698,7 @@
             "text": null
           }
         },
-        "digest": "02d25a43586151ee8b7ed985b6779cf306811be04942bd9cdfc4c479d86045dd",
+        "digest": "84c09ce8975db45aea156f8d7cf607f8814d81421eb50abb222aaa59c21d46ba",
         "missing_essential": [],
         "fact_provenance": {
           "enrolled_factor_count": "keel_checked",
@@ -6768,7 +6768,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000012",
           "template_id": "identity_sessions_revoke.review.r2",
           "template_kind": "tailored",
@@ -6899,7 +6899,7 @@
             "text": null
           }
         },
-        "digest": "23d74b250e609d500e97d96a9647194f7690c92e6e0c458d573f532184b1b515",
+        "digest": "12d03c7935d2cad9f608df055b65ce6de0c6614d189e5613072394ed3ee8c083",
         "missing_essential": [],
         "fact_provenance": {
           "session_revocation_scope": "keel_checked",
@@ -6970,7 +6970,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000013",
           "template_id": "identity_disable.review.r2",
           "template_kind": "tailored",
@@ -7122,7 +7122,7 @@
             "text": null
           }
         },
-        "digest": "a2837149b1a7ef49335059f4a20de8899813a6b288f9ffe5bb1054341e89f66d",
+        "digest": "70114b0e1e480d77263a269e22d5d60082d84e7c8a1d3d48c1bcc83d248b4c5d",
         "missing_essential": [],
         "fact_provenance": {
           "current_user_status": "keel_checked",
@@ -7209,7 +7209,7 @@
         "document": {
           "format": "keel.review_document.v2",
           "registry_version": "keel.review_document_templates.v4",
-          "registry_digest": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2",
+          "registry_digest": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051",
           "permit_id": "00000000-0000-4000-8000-000000000014",
           "template_id": "security_indicator_block.review.r2",
           "template_kind": "tailored",
@@ -7413,7 +7413,7 @@
             "text": null
           }
         },
-        "digest": "a62c001fdbbdf1847a215d4b71164073a6460b32d09256a1ee95885c0d79fe4b",
+        "digest": "d5a6dabb4543ffc44c73685f34cd5dae6a6b647e2e37d901d48a9ff3cdacf837",
         "missing_essential": [],
         "fact_provenance": {
           "indicator_type": "keel_checked",

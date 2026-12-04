@@ -14,8 +14,13 @@ is a recorded fact. Per action, v2:
   `stripe_livemode` as booleans, tied to the environment by `if`/`then`/`else`
   in the schema: a live fact set must carry the non-demo value, a sandbox fact
   set keeps every v1 value;
+- does the same for two string pins: a live notice carries an ISO 3166
+  `jurisdiction` (sandbox keeps `DEMO-NOT-A-REAL-JURISDICTION`), and a live
+  HubSpot portal reports `provider_account_type` `STANDARD` (sandbox keeps
+  `DEVELOPER_TEST`); demo `criteria_pack_id` / `terms_template_id` become
+  bounded identifiers;
 - keeps the v1 field set, so a gateway changes only version, profile id and,
-  when live, the environment and flags;
+  when live, the environment, flags and the pins above;
 - drops "test mode / demo only" from the meaning and adds
   `provider_environment_beyond_the_gateway_attestation` to what the Permit
   does not establish. Keel records what the gateway's signed preflight

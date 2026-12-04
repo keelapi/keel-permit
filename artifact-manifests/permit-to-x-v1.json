@@ -1625,7 +1625,7 @@
     {
       "id": "keel.permit.fact_profile_registry.v22",
       "path": "fact_profiles/v22.json",
-      "sha256": "25bc5c22910ec093a5a1a283d4a7f50435be6aeef8b26d0938743ef74f41f000"
+      "sha256": "fd6532d295fc5cba66599e1928e5f1f674ec4d5ae26aa3f690e52bc98b205466"
     },
     {
       "id": "keel.permit.fact_profile_registry.v22.schema",
@@ -1645,7 +1645,7 @@
     {
       "id": "keel.permit.live_environment_exact_facts.v2.test_vectors",
       "path": "fact_profiles/test-vectors/live-environment-v2.json",
-      "sha256": "1b8178583579d72232e928ee0b820b59258a805e7615ab5642e2bc035d45a489"
+      "sha256": "523e3f67e24668bacbcb117673a519521ad6946f2c5451131613d9d82113e334"
     },
     {
       "id": "keel.permit.goal3a_portfolio_exact_facts.v2.schema",
@@ -1670,12 +1670,12 @@
     {
       "id": "keel.permit.collections_exact_facts.v2.schema",
       "path": "schemas/collections-exact-facts-v2.schema.json",
-      "sha256": "414ef054e62479f16f8b596d0ff306b96d039ab6eac719b3ec60368eef5c554c"
+      "sha256": "3683d48a660e25b33fa35e108418039036daa1d8b637cf91e637e46be5bdaa0a"
     },
     {
       "id": "keel.permit.insurance_claims_exact_facts.v2.schema",
       "path": "schemas/insurance-claims-exact-facts-v2.schema.json",
-      "sha256": "8bd492973026e796b6d71348a01d23053232abdbcb79a73b33cccdb2b018e668"
+      "sha256": "a81172c3183ea70345d133c1a3c04a98de01a9fc7b600fb5fb2a190819450a4e"
     },
     {
       "id": "keel.permit.wave5_breadth_exact_facts.v2.schema",
@@ -1700,7 +1700,7 @@
     {
       "id": "keel.permit.erp_crm_exact_facts.v2.schema",
       "path": "schemas/erp-crm-exact-facts-v2.schema.json",
-      "sha256": "3a20f9a53762728dba6710eeea5c39c8d7890e1292dd8265a5de9af6931ef0b0"
+      "sha256": "6c4b3d8a7a97312d79d58d41c1a00d2f71e5a65f43cad8a069e92802cc0e4349"
     },
     {
       "id": "keel.permit.presentation_registry.v27",
@@ -1715,7 +1715,7 @@
     {
       "id": "keel.permit.review_document_templates.v4",
       "path": "review_document_templates/v4.json",
-      "sha256": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2"
+      "sha256": "b4283227c1c6937cee18033abe179c0496118a4dfc4bc15cb83e9badfb021051"
     },
     {
       "id": "keel.permit.review_document_templates.v4.schema",
@@ -1725,7 +1725,7 @@
     {
       "id": "keel.permit.review_document_templates.v4.test_vectors",
       "path": "review_document_templates/test-vectors/v4.json",
-      "sha256": "ac7f833166cad2c6301d5a66ea1859e5bc2b9ca405e67d55a408c021fbfad372"
+      "sha256": "df7d04d5b4313175dd29d999f283076c8172624e5ae35f6dc4876199e2da40f6"
     }
   ]
 }
