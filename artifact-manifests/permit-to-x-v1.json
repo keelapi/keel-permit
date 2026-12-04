@@ -1611,6 +1611,121 @@
       "id": "keel.permit.presentation_registry.v26.schema",
       "path": "presentation_registry/v26.schema.json",
       "sha256": "98a68ee5c379f3a422144a73da551b2371782eecf145b2ff37d0971ca057cef8"
+    },
+    {
+      "id": "keel.permit.semantic_selector_registry.v25",
+      "path": "semantic_registry/v25.json",
+      "sha256": "a0f1b56b1ac0e8f2ea6c1fe55c20a4b30e32a77ae2067bd23d5268bec2cc6095"
+    },
+    {
+      "id": "keel.permit.semantic_selector_registry.v25.schema",
+      "path": "semantic_registry/v25.schema.json",
+      "sha256": "90c80f4caa0ccbce69cbc4de5c5114bda2347ae6c0c21652bc1c3535d6adc76a"
+    },
+    {
+      "id": "keel.permit.fact_profile_registry.v22",
+      "path": "fact_profiles/v22.json",
+      "sha256": "25bc5c22910ec093a5a1a283d4a7f50435be6aeef8b26d0938743ef74f41f000"
+    },
+    {
+      "id": "keel.permit.fact_profile_registry.v22.schema",
+      "path": "fact_profiles/v22.schema.json",
+      "sha256": "dc8d4a0206326ad9f78f9fc63882fd90586dc12db2be5a043ed0362a9fc1ef77"
+    },
+    {
+      "id": "keel.permit.consequence_registry.v14",
+      "path": "consequence_registry/v14.json",
+      "sha256": "43f00fd3a0d6b0db8c7bb85d1aeb7ba1d09666c98e9df9ffb2cbf1944fb9c8f7"
+    },
+    {
+      "id": "keel.permit.consequence_registry.v14.schema",
+      "path": "consequence_registry/v14.schema.json",
+      "sha256": "72b4b19978be930ef8a171ae137ce9094ab1070654d72cef0ba7ee0db8ade4f5"
+    },
+    {
+      "id": "keel.permit.live_environment_exact_facts.v2.test_vectors",
+      "path": "fact_profiles/test-vectors/live-environment-v2.json",
+      "sha256": "1b8178583579d72232e928ee0b820b59258a805e7615ab5642e2bc035d45a489"
+    },
+    {
+      "id": "keel.permit.goal3a_portfolio_exact_facts.v2.schema",
+      "path": "schemas/goal3a-portfolio-exact-facts-v2.schema.json",
+      "sha256": "84142704d99b5ea3274d0b0275fd8f705263b5bfcbff740000f49499c090759c"
+    },
+    {
+      "id": "keel.permit.stripe_payout_account_change_exact_facts.v2.schema",
+      "path": "schemas/stripe-payout-account-change-exact-facts-v2.schema.json",
+      "sha256": "0c8fda76552655d988a61d364658d12078dfc3caefa640a6c97deae5f4332956"
+    },
+    {
+      "id": "keel.permit.commerce_regulated_exact_facts.v2.schema",
+      "path": "schemas/commerce-regulated-exact-facts-v2.schema.json",
+      "sha256": "5fd8ef6138e5838c6b5db2b3418de7f1f81044e65eaa8130f7954029f1d56f9a"
+    },
+    {
+      "id": "keel.permit.procurement_ap_exact_facts.v2.schema",
+      "path": "schemas/procurement-ap-exact-facts-v2.schema.json",
+      "sha256": "aae62c3d805e58fb6c4cae1132bede1a814bcf53d31020916eaf3b0a832ff75c"
+    },
+    {
+      "id": "keel.permit.collections_exact_facts.v2.schema",
+      "path": "schemas/collections-exact-facts-v2.schema.json",
+      "sha256": "414ef054e62479f16f8b596d0ff306b96d039ab6eac719b3ec60368eef5c554c"
+    },
+    {
+      "id": "keel.permit.insurance_claims_exact_facts.v2.schema",
+      "path": "schemas/insurance-claims-exact-facts-v2.schema.json",
+      "sha256": "8bd492973026e796b6d71348a01d23053232abdbcb79a73b33cccdb2b018e668"
+    },
+    {
+      "id": "keel.permit.wave5_breadth_exact_facts.v2.schema",
+      "path": "schemas/wave5-breadth-exact-facts-v2.schema.json",
+      "sha256": "1c858c962f66eb348de7b1a404549167271f342fab4d15349f9082d45897cc14"
+    },
+    {
+      "id": "keel.permit.coding_workspace_exact_facts.v2.schema",
+      "path": "schemas/coding-workspace-exact-facts-v2.schema.json",
+      "sha256": "c5f01d83b59bb7f6319b2af4dc1fbe5ef094350f7c81d2d95b10f7e587aa26e2"
+    },
+    {
+      "id": "keel.permit.release_exact_facts.v2.schema",
+      "path": "schemas/release-exact-facts-v2.schema.json",
+      "sha256": "bc492a2dbb110ac9cc745e6ecc6e8a4a32c6253b5a352684885412413f4206f8"
+    },
+    {
+      "id": "keel.permit.identity_security_exact_facts.v2.schema",
+      "path": "schemas/identity-security-exact-facts-v2.schema.json",
+      "sha256": "3e42d5b31de71584e2e550df954dc8cfc3e252ccc4de1d304d46a59d8d73d1ff"
+    },
+    {
+      "id": "keel.permit.erp_crm_exact_facts.v2.schema",
+      "path": "schemas/erp-crm-exact-facts-v2.schema.json",
+      "sha256": "3a20f9a53762728dba6710eeea5c39c8d7890e1292dd8265a5de9af6931ef0b0"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v27",
+      "path": "presentation_registry/v27.json",
+      "sha256": "82cffe22462a73d1c44a11afbb452b9dcdab938b2f320d74e3d7ac1fe59e9ff8"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v27.schema",
+      "path": "presentation_registry/v27.schema.json",
+      "sha256": "c0d97adf54c5e8950cc21d6c7b2a3e9290a8d36afeb177c7f8ef4f25f033946b"
+    },
+    {
+      "id": "keel.permit.review_document_templates.v4",
+      "path": "review_document_templates/v4.json",
+      "sha256": "619630f5a1e2973d0ec487201025297ae055ca6b6b1b4abbba6c3abcf3cf1bc2"
+    },
+    {
+      "id": "keel.permit.review_document_templates.v4.schema",
+      "path": "review_document_templates/v4.schema.json",
+      "sha256": "36613c1fa6a77ed10c5256c6e2d14ff4edc6da4182dc041da017a63e44fbe304"
+    },
+    {
+      "id": "keel.permit.review_document_templates.v4.test_vectors",
+      "path": "review_document_templates/test-vectors/v4.json",
+      "sha256": "ac7f833166cad2c6301d5a66ea1859e5bc2b9ca405e67d55a408c021fbfad372"
     }
   ]
 }

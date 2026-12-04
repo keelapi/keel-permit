@@ -64,6 +64,25 @@ def load(path: str) -> Any:
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
+def newest_naming(directory: str, key: str, semantic_ids: set[str]) -> str:
+    """Return the highest-numbered vN.json whose ``key`` entries name every id."""
+
+    versions = sorted(
+        (
+            int(match.group(1))
+            for entry in (ROOT / directory).iterdir()
+            if (match := VERSIONED_FILE.match(entry.name))
+        ),
+        reverse=True,
+    )
+    for version in versions:
+        path = f"{directory}/v{version}.json"
+        registry = load(path)
+        if semantic_ids <= {item.get("semantic_id") for item in registry.get(key, [])}:
+            return path
+    raise TemplateFailure(f"no {directory} version names {sorted(semantic_ids)}")
+
+
 def newest(directory: str) -> str:
     """Return the path of the highest-numbered vN.json in a registry directory."""
 
@@ -490,7 +509,7 @@ def negative_cases(document: dict[str, Any], schema: dict[str, Any], registries:
 V2_TEMPLATES_PATH = "review_document_templates/v2.json"
 V2_SCHEMA_PATH = "review_document_templates/v2.schema.json"
 V2_VECTORS_PATH = "review_document_templates/test-vectors/v2.json"
-GENERIC_VERSIONS = (2, 3)
+GENERIC_VERSIONS = (2, 3, 4)
 SOURCE_KEYS = {"semantic_registry": "semantic", "presentation_registry": "presentation", "fact_profiles": "facts"}
 NOT_CLEAR_CLASSIFICATIONS = {"personal_data", "sensitive_data", "free_text"}
 
@@ -734,9 +753,13 @@ def main() -> int:
     schema = load(SCHEMA_PATH)
     jsonschema.Draft202012Validator.check_schema(schema)
     document = load(TEMPLATES_PATH)
+    # The v1 document's templates name v1 semantics. Selector v25 replaces some
+    # of them with live-capable v2 semantics, so check v1 against the newest
+    # registries that still select every semantic it names.
+    named = {template["semantic_id"] for template in document["templates"]}
     registry_paths = {
-        "semantic": newest("semantic_registry"),
-        "presentation": newest("presentation_registry"),
+        "semantic": newest_naming("semantic_registry", "entries", named),
+        "presentation": newest_naming("presentation_registry", "profiles", named),
         "facts": newest("fact_profiles"),
     }
     registries = {name: load(path) for name, path in registry_paths.items()}
