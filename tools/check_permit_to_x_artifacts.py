@@ -15,6 +15,7 @@ from typing import Any
 
 import jsonschema
 from check_aidbox_contract import validate_aidbox_contract
+from check_live_environment_contracts import validate_live_environment_contracts
 from check_stripe_payout_account_change_contract import (
     validate_stripe_payout_account_change_contract,
 )
@@ -6551,6 +6552,10 @@ def main() -> int:
             raise ContractFailure(str(exc)) from exc
         try:
             validate_stripe_payout_account_change_contract()
+        except ValueError as exc:
+            raise ContractFailure(str(exc)) from exc
+        try:
+            validate_live_environment_contracts()
         except ValueError as exc:
             raise ContractFailure(str(exc)) from exc
         validate_artifact_manifest()

@@ -226,12 +226,54 @@ def check_alias_rule_on_v22() -> None:
         )
 
 
+def check_v27() -> None:
+    """v27 = v26 + live-capable v2 profiles, scoped to selector v25.
+
+    A v2 profile names the same action as the v1 profile it succeeds and keeps
+    its title and acronym. Selector v25 selects only the v2 semantic, so within
+    what v27 can reach the pair is one identity: check v27 with the superseded
+    v1 profiles removed, plus that v26's profiles are unchanged.
+    """
+
+    registry = load("presentation_registry/v27.json")
+    v26 = load("presentation_registry/v26.json")
+    assert registry["profiles"][: len(v26["profiles"])] == v26["profiles"], "v27 rewrote a v26 profile"
+    assert registry["semantic_registry_version"] == "keel.semantic_selector_registry.v25"
+    selected = {entry["semantic_id"] for entry in load("semantic_registry/v25.json")["entries"]}
+    added = registry["profiles"][len(v26["profiles"]) :]
+    superseded = {
+        profile["semantic_id"].removesuffix(".v2") + ".v1" for profile in added
+    }
+    assert all(profile["semantic_id"] in selected for profile in added), "v27 profile not selected by v25"
+    assert not (superseded & selected), "selector v25 still selects a superseded v1 semantic"
+    # Identity is continuous across the pair: a v2 profile stands in for its v1
+    # predecessor, so an alias allowlisted for the predecessor still holds.
+    predecessor = {
+        profile["semantic_id"]: profile["presentation_profile_id"]
+        for profile in v26["profiles"]
+        if profile["semantic_id"] in superseded
+    }
+    reachable = copy.deepcopy(registry)
+    reachable["profiles"] = []
+    for profile in registry["profiles"]:
+        if profile["semantic_id"] in superseded:
+            continue
+        if profile in added:
+            profile = copy.deepcopy(profile)
+            profile["presentation_profile_id"] = predecessor[
+                profile["semantic_id"].removesuffix(".v2") + ".v1"
+            ]
+        reachable["profiles"].append(profile)
+    validate_identity_collisions(reachable)
+
+
 def main() -> None:
     check_v22()
     check_v23()
     check_v24()
     check_v25()
     check_v26()
+    check_v27()
     check_alias_rule_on_v22()
 
 

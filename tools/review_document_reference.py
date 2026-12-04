@@ -39,7 +39,7 @@ import rfc8785
 from review_document_tailored import Rules as TailoredRules
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY_VERSIONS = (2, 3)
+REGISTRY_VERSIONS = (2, 3, 4)
 
 
 def registry_path(version: int) -> str:
