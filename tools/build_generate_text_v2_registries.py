@@ -8,18 +8,24 @@ only when the request crosses a certified adapter boundary: its facts carry a
 binds its request the way the gateway enforces it: the exact request digest,
 sealed onto the Permit before dispatch and re-checked at the final gate.
 
-Generate Text v2 brings model calls onto that same footing. Its facts bind the
-provider, model and exact request digest, and name the managed adapter that
-shaped the request, with no certification claim. v1 and its certified-boundary
-claim are unchanged; a certified deployment can keep issuing v1 from the
-selectors that still name it.
+Generate Text v2 needs no certified adapter. A model call's request body is
+not final when its Permit is issued: the gateway clamps it to the Permit's
+signed limits, sets the streaming flag and adds provider options afterwards.
+So v2 facts bind what is final at issuance (provider, model and the managed
+adapter that shapes the request), and the exact request is the final request
+hash the gateway signs onto the Permit decision at the pre-dispatch seal
+(``final_request_hash``). The fact profile says so with
+``material_request_source: sealed_final_request_hash`` and lists no request
+fact. v1 and its certified-boundary claim are unchanged; a certified
+deployment can keep issuing v1 from the selectors that still name it.
 
 The builder is deterministic and never rewrites historical bytes:
 
 - ``schemas/generate-text-exact-facts-v2.schema.json`` (new)
 - ``semantic_registry/v26.json`` = v25 with the Generate Text v1 selector
   replaced by its v2 successor (the v25 precedent for superseded selectors)
-- ``fact_profiles/v23.json`` = every v22 profile byte-for-byte + one profile
+- ``fact_profiles/v23.json`` = every v22 profile byte-for-byte + one profile;
+  its schema adds the optional profile field ``material_request_source``
 - ``presentation_registry/v28.json`` = every v27 profile byte-for-byte + one
   profile, scoped to selector v26; same title and acronym as v1
 - ``fact_profiles/test-vectors/generate-text-v2.json``
@@ -64,14 +70,14 @@ MANAGED_ADAPTERS = (
 )
 
 TYPE_DEFINITION = (
-    "Exact text-generation authorization for one provider, model and request, "
-    "sealed before dispatch"
+    "Exact text-generation authorization for one provider and model; the exact "
+    "request is sealed onto the Permit before dispatch"
 )
 #: What a v2 Permit does not establish. v1's limits stand, and v2 adds the one
 #: claim it deliberately does not make.
 CERTIFIED_BOUNDARY_LIMIT = "certified_adapter_boundary"
 
-_DIGEST = {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+MATERIAL_REQUEST_SOURCES = ("authorization_facts", "sealed_final_request_hash")
 
 # (path, schema, value_type, classification, in target, in material)
 _FIELDS: tuple[tuple[str, dict[str, Any], str, str, bool, bool], ...] = (
@@ -96,7 +102,6 @@ _FIELDS: tuple[tuple[str, dict[str, Any], str, str, bool, bool], ...] = (
         True,
         False,
     ),
-    ("request_digest", _DIGEST, "digest", "sensitive_data", False, True),
     ("adapter_id", {"enum": list(MANAGED_ADAPTERS)}, "string", "operational", False, False),
     (
         "adapter_version",
@@ -166,7 +171,8 @@ def build_profile(schema_text: str) -> dict[str, Any]:
         "facts_schema": SCHEMA_PATH,
         "facts_schema_digest": "sha256:" + _sha256(schema_text),
         "target_fact_paths": [f"/{path}" for path, *rest in _FIELDS if rest[3]],
-        "material_request_fact_paths": [f"/{path}" for path, *rest in _FIELDS if rest[4]],
+        "material_request_fact_paths": [],
+        "material_request_source": "sealed_final_request_hash",
         "fields": [
             _field(path, value_type, classification)
             for path, _, value_type, classification, _, _ in _FIELDS
@@ -236,6 +242,48 @@ def _successor_schema(directory: str, previous: int, nxt: int, label: str, versi
     return text
 
 
+def build_fact_profile_schema() -> str:
+    """v22's registry schema, renamed to v23, plus ``material_request_source``.
+
+    A profile that omits the field keeps the v22 meaning (the exact request is
+    in its listed request facts, at least one). ``sealed_final_request_hash``
+    means the exact request is the decision's signed ``final_request_hash``
+    and the profile lists no request fact.
+    """
+
+    schema = json.loads(
+        _successor_schema(
+            "fact_profiles",
+            FACTS_PREVIOUS,
+            FACTS_NEXT,
+            "Keel Permit fact profile registry",
+            "keel.fact_profile_registry",
+        )
+    )
+    profile = schema["$defs"]["profile"]
+    properties = profile["properties"]
+    material = properties["material_request_fact_paths"]
+    if material.pop("minItems", None) != 1:
+        raise SystemExit("fact profile schema v22: material_request_fact_paths lost minItems 1")
+    properties["material_request_source"] = {
+        "enum": list(MATERIAL_REQUEST_SOURCES),
+        "default": "authorization_facts",
+    }
+    profile["allOf"] = [
+        {
+            "if": {
+                "required": ["material_request_source"],
+                "properties": {
+                    "material_request_source": {"const": "sealed_final_request_hash"}
+                },
+            },
+            "then": {"properties": {"material_request_fact_paths": {"maxItems": 0}}},
+            "else": {"properties": {"material_request_fact_paths": {"minItems": 1}}},
+        }
+    ]
+    return _dump(schema)
+
+
 def build_vectors() -> str:
     cases = []
     for adapter, provider, model in (
@@ -254,7 +302,6 @@ def build_vectors() -> str:
                     "enforcement_mode": "enforced_in_path",
                     "provider": provider,
                     "model": model,
-                    "request_digest": "sha256:" + _sha256(f"synthetic:{provider}:request"),
                     "adapter_id": adapter,
                     "adapter_version": "v1",
                 },
@@ -287,13 +334,7 @@ def build() -> dict[str, str]:
             "keel.semantic_selector_registry",
         ),
         f"semantic_registry/v{SEMANTIC_NEXT}.json": build_semantic_registry(),
-        f"fact_profiles/v{FACTS_NEXT}.schema.json": _successor_schema(
-            "fact_profiles",
-            FACTS_PREVIOUS,
-            FACTS_NEXT,
-            "Keel Permit fact profile registry",
-            "keel.fact_profile_registry",
-        ),
+        f"fact_profiles/v{FACTS_NEXT}.schema.json": build_fact_profile_schema(),
         f"fact_profiles/v{FACTS_NEXT}.json": _dump(facts),
         f"presentation_registry/v{PRESENTATION_NEXT}.schema.json": _successor_schema(
             "presentation_registry",

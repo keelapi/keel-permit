@@ -72,7 +72,15 @@ def _validate_semantic_registry():
 def _validate_fact_profiles():
     before = load("fact_profiles/v22.json")
     after = load("fact_profiles/v23.json")
-    jsonschema.Draft202012Validator(load("fact_profiles/v23.schema.json")).validate(after)
+    registry_schema = load("fact_profiles/v23.schema.json")
+    validator = jsonschema.Draft202012Validator(registry_schema)
+    validator.validate(after)
+    # v22's profiles still need at least one request fact; a sealed-source
+    # profile may list none, and must list none.
+    for profile in before["profiles"]:
+        bare = copy.deepcopy(after)
+        bare["profiles"] = [dict(profile, material_request_fact_paths=[])]
+        require(not validator.is_valid(bare), "a v22-style profile without request facts validated")
     require(after["profiles"][: len(before["profiles"])] == before["profiles"], "fact profiles v23 rewrote v22")
     added = after["profiles"][len(before["profiles"]) :]
     require(len(added) == 1, "fact profiles v23: expected exactly one addition")
@@ -82,10 +90,20 @@ def _validate_fact_profiles():
     require(profile["semantic_ids"] == [V2_SEMANTIC], "v2 profile names the wrong semantic")
     require(profile["authorized_action"] == ACTION, "v2 profile must bind only ai.generate")
     require(profile["target_fact_paths"] == ["/provider", "/model"], "v2 target facts changed")
-    require(profile["material_request_fact_paths"] == ["/request_digest"], "v2 material facts changed")
+    require(profile["material_request_fact_paths"] == [], "v2 must list no request fact")
+    require(
+        profile.get("material_request_source") == "sealed_final_request_hash",
+        "v2 must bind its exact request at the pre-dispatch seal",
+    )
+    for profile_before in before["profiles"]:
+        require("material_request_source" not in profile_before, "v22 profile carries a source")
+    sealed_with_fact = copy.deepcopy(after)
+    sealed_with_fact["profiles"][-1]["material_request_fact_paths"] = ["/model"]
+    require(not validator.is_valid(sealed_with_fact), "a sealed-source profile listed a request fact")
     paths = {field["path"] for field in profile["fields"]}
     require("/certification_id" not in paths, "v2 must not carry a certification claim")
-    require({"/provider", "/model", "/request_digest", "/adapter_id", "/adapter_version"} <= paths, "v2 field missing")
+    require({"/provider", "/model", "/adapter_id", "/adapter_version"} <= paths, "v2 field missing")
+    require("/request_digest" not in paths, "v2 must not carry an issuance-time request digest")
     digest = "sha256:" + hashlib.sha256((ROOT / SCHEMA).read_bytes()).hexdigest()
     require(
         profile["facts_schema"] == SCHEMA and profile["facts_schema_digest"] == digest,
@@ -136,14 +154,16 @@ def _validate_schema():
         ("enforcement_mode", "observed"),
         ("provider", ""),
         ("model", ""),
-        ("request_digest", "sha256:" + "A" * 64),
-        ("request_digest", "e" * 64),
         ("adapter_id", "byo.custom.adapter"),
         ("adapter_version", ""),
     ):
         wrong = copy.deepcopy(facts)
         wrong[key] = value
         require(not validator.is_valid(wrong), f"malformed {key}={value!r} accepted")
+    for name, value in (("request_digest", "sha256:" + "e" * 64),):
+        early = copy.deepcopy(facts)
+        early[name] = value
+        require(not validator.is_valid(early), "an issuance-time request digest was accepted")
     extra = copy.deepcopy(facts)
     extra["certification_id"] = "cert_managed_anthropic_messages"
     require(not validator.is_valid(extra), "a certification claim was accepted on v2 facts")
