@@ -6,7 +6,31 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ## Unreleased
 
-- No unreleased changes.
+### Added
+
+- Add Generate Text v2 (`keel.action.generate_text.v2`), an AI
+  Permit-to-Generate Text (AI-PTGT) that needs no certified adapter
+  (`spec/generate-text-exact-contract-v2.md`). A model call's body is not
+  final at issuance, so the binding is split. The facts
+  (`schemas/generate-text-exact-facts-v2.schema.json`) bind provider, model
+  and the managed adapter. The exact request is the `final_request_hash` the
+  gateway signs onto the decision at the pre-dispatch seal. There is no
+  request digest and no `certification_id` in the facts. The certified-boundary
+  claim `permit.generate_text_exact_request.v1` stays pinned to v1.
+  - Fact profiles v23 keep every v22 profile and add one. Their schema adds
+    the optional profile field `material_request_source`
+    (`authorization_facts`, the default, or `sealed_final_request_hash`). A
+    sealed-source profile lists no request fact; every other profile still
+    lists at least one.
+  - Semantic registry v26 is v25 with the Generate Text v1 selector replaced
+    by its v2 successor, the same way v25 replaced its v1 selectors. Every
+    other entry is unchanged.
+  - Presentation registry v28 keeps every v27 profile and adds
+    `permit_to_generate_text.r3`, scoped to selector v26. It has the same
+    title and acronym, and its limits add `certified_adapter_boundary`.
+  - `tools/build_generate_text_v2_registries.py` rebuilds these files
+    deterministically, and `tools/check_generate_text_v2_contract.py` guards
+    them.
 
 ## [1.25.0] — 2026-12-03
 

@@ -1726,6 +1726,46 @@
       "id": "keel.permit.review_document_templates.v4.test_vectors",
       "path": "review_document_templates/test-vectors/v4.json",
       "sha256": "df7d04d5b4313175dd29d999f283076c8172624e5ae35f6dc4876199e2da40f6"
+    },
+    {
+      "id": "keel.permit.semantic_selector_registry.v26",
+      "path": "semantic_registry/v26.json",
+      "sha256": "d569626239a6ec74b2c0b3f1102a89bd6151712b41fb4265cf3fdc266c819cee"
+    },
+    {
+      "id": "keel.permit.semantic_selector_registry.v26.schema",
+      "path": "semantic_registry/v26.schema.json",
+      "sha256": "8a2f535cd11b3c29a3ef2d1ff3ab8d979ebf66b31aca3037601de1be971e8d27"
+    },
+    {
+      "id": "keel.permit.fact_profile_registry.v23",
+      "path": "fact_profiles/v23.json",
+      "sha256": "7530ae8dbffbced2588a6a2e9ae19d88182be18d00effedb699ceaf0583c3a7e"
+    },
+    {
+      "id": "keel.permit.fact_profile_registry.v23.schema",
+      "path": "fact_profiles/v23.schema.json",
+      "sha256": "42ae51eeb0bbd4545fac8185b08944e2841286a85317e9355b8954908e3bb650"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v28",
+      "path": "presentation_registry/v28.json",
+      "sha256": "f64415555f74d39cd7be0d12d47e0f35f7f632169c166dd1781759d4f8dc08fb"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v28.schema",
+      "path": "presentation_registry/v28.schema.json",
+      "sha256": "864e2c0cdccd5114770cd800ee2729d7cd8a6baa0b88413c6eef43e6b5171833"
+    },
+    {
+      "id": "keel.permit.generate_text_exact_facts.v2.schema",
+      "path": "schemas/generate-text-exact-facts-v2.schema.json",
+      "sha256": "e3b323b15561a7bc35431705a6651ccbca9c9f4bc7fa8fba02f735265be478e7"
+    },
+    {
+      "id": "keel.permit.generate_text_exact_facts.v2.test_vectors",
+      "path": "fact_profiles/test-vectors/generate-text-v2.json",
+      "sha256": "9557d90d7f6f32c55453356c506be381f5e9098289403b2729fa1220b98d469b"
     }
   ]
 }
