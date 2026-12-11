@@ -6,7 +6,31 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ## Unreleased
 
-- No unreleased changes.
+### Added
+
+- Add Generate Text v2 (`keel.action.generate_text.v2`), an AI
+  Permit-to-Generate Text that needs no certified adapter. Its facts
+  (`schemas/generate-text-exact-facts-v2.schema.json`) bind the provider,
+  model and exact request digest, and name the managed adapter that shaped
+  the request. There is no `certification_id`. This is how every later
+  exact action binds its request: the digest is sealed onto the Permit before
+  dispatch and checked again at the final gate. The standard
+  `permit.type.v1`, `permit.exact_target.v1` and `permit.material_request.v1`
+  claims cover it. The certified-boundary claim
+  `permit.generate_text_exact_request.v1` stays pinned to v1.
+  - Semantic registry v26 is v25 with the Generate Text v1 selector replaced
+    by its v2 successor, the same way v25 replaced its v1 selectors. Every
+    other entry is unchanged.
+  - Fact profiles v23 keep every v22 profile and add one.
+  - Presentation registry v28 keeps every v27 profile and adds
+    `permit_to_generate_text.r3`, scoped to selector v26. It has the same
+    title and acronym (AI-PTGT), and its limits add
+    `certified_adapter_boundary`.
+  - `tools/build_generate_text_v2_registries.py` rebuilds these files
+    deterministically, and `tools/check_generate_text_v2_contract.py` guards
+    them.
+  - v1 and its claim are unchanged. A certified deployment can keep issuing
+    v1 against selector v25 or earlier.
 
 ## [1.25.0] — 2026-12-03
 

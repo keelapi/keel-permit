@@ -267,6 +267,49 @@ def check_v27() -> None:
     validate_identity_collisions(reachable)
 
 
+def check_v28() -> None:
+    """v28 = v27 + the Generate Text v2 profile, scoped to selector v26.
+
+    Generate Text v2 keeps v1's title and acronym. Selector v26 selects only
+    the v2 semantic, so within what v28 can reach the pair is one identity:
+    check v28 with the superseded v1 profile removed, plus that v27's profiles
+    are unchanged.
+    """
+
+    registry = load("presentation_registry/v28.json")
+    v27 = load("presentation_registry/v27.json")
+    assert registry["profiles"][: len(v27["profiles"])] == v27["profiles"], "v28 rewrote a v27 profile"
+    assert registry["semantic_registry_version"] == "keel.semantic_selector_registry.v26"
+    selected = {entry["semantic_id"] for entry in load("semantic_registry/v26.json")["entries"]}
+    added = registry["profiles"][len(v27["profiles"]) :]
+    assert [profile["semantic_id"] for profile in added] == ["keel.action.generate_text.v2"]
+    assert "keel.action.generate_text.v1" not in selected, "selector v26 still selects Generate Text v1"
+    # Every v2 profile (v27's 53 and Generate Text) stands in for its v1
+    # predecessor, which selector v26 no longer selects; an alias allowlisted
+    # for the predecessor still holds.
+    v26 = load("presentation_registry/v26.json")
+    successors = [*v27["profiles"][len(v26["profiles"]) :], *added]
+    superseded = {profile["semantic_id"].removesuffix(".v2") + ".v1" for profile in successors}
+    assert not (superseded & selected), "selector v26 still selects a superseded v1 semantic"
+    predecessor = {
+        profile["semantic_id"]: profile["presentation_profile_id"]
+        for profile in registry["profiles"]
+        if profile["semantic_id"] in superseded
+    }
+    reachable = copy.deepcopy(registry)
+    reachable["profiles"] = []
+    for profile in registry["profiles"]:
+        if profile["semantic_id"] in superseded:
+            continue
+        if profile in successors:
+            profile = copy.deepcopy(profile)
+            profile["presentation_profile_id"] = predecessor[
+                profile["semantic_id"].removesuffix(".v2") + ".v1"
+            ]
+        reachable["profiles"].append(profile)
+    validate_identity_collisions(reachable)
+
+
 def main() -> None:
     check_v22()
     check_v23()
@@ -274,6 +317,7 @@ def main() -> None:
     check_v25()
     check_v26()
     check_v27()
+    check_v28()
     check_alias_rule_on_v22()
 
 
