@@ -1,0 +1,167 @@
+{
+  "source": "test_c4_child_cannot_exceed_parent_remainder",
+  "trust_root": {
+    "keys": [
+      {
+        "key_id": "5e2b0a12fc918b5b",
+        "purpose": "permit_binding_signing",
+        "public_key": "ed25519:bUT5Ofgp1DWYvN7dqQ3gHbafqlDKoz6MbDKKS5ANTaw=",
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_to": null,
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "budget_allocation_events": [
+      {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "project_id": "00000000-0000-0000-0000-000000000684",
+        "allocation_id": "10000000-0000-0000-0000-000000000001",
+        "envelope_id": "30000000-0000-0000-0000-000000000001",
+        "permit_id": null,
+        "reservation_id": null,
+        "is_active": true,
+        "seq": 1,
+        "transition": "partition_root",
+        "metric": "conserved_limits",
+        "amount": 100,
+        "unit": "limits",
+        "idempotency_key": "fixture:1",
+        "ts": "2026-12-14T12:00:01+00:00",
+        "previous_event_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "conservation": {
+          "version": "keel.budget_partition_event.v2",
+          "root_allocation_id": "10000000-0000-0000-0000-000000000001",
+          "root_budget_envelope_id": "30000000-0000-0000-0000-000000000001",
+          "root_budget": {
+            "usd_micros": 100,
+            "calls": 10
+          },
+          "parent_allocation_id": null,
+          "child_allocation_id": "10000000-0000-0000-0000-000000000001",
+          "parent_agent_id": null,
+          "child_agent_id": "20000000-0000-0000-0000-000000000001",
+          "movement": {
+            "kind": "root",
+            "usd_micros": 100,
+            "calls": 10
+          },
+          "parent_remainder": null,
+          "child_remainder": {
+            "usd_micros": 100,
+            "calls": 10
+          }
+        },
+        "event_hash": "sha256:aa4bad43b676ce1523160ccb7972cca146c6ab161f3b23c4967985c0c8d1ec98"
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "project_id": "00000000-0000-0000-0000-000000000684",
+        "allocation_id": "10000000-0000-0000-0000-000000000002",
+        "envelope_id": "30000000-0000-0000-0000-000000000001",
+        "permit_id": null,
+        "reservation_id": null,
+        "is_active": true,
+        "seq": 2,
+        "transition": "partition_allocate",
+        "metric": "conserved_limits",
+        "amount": 60,
+        "unit": "limits",
+        "idempotency_key": "fixture:2",
+        "ts": "2026-12-14T12:00:02+00:00",
+        "previous_event_hash": "sha256:aa4bad43b676ce1523160ccb7972cca146c6ab161f3b23c4967985c0c8d1ec98",
+        "conservation": {
+          "version": "keel.budget_partition_event.v2",
+          "root_allocation_id": "10000000-0000-0000-0000-000000000001",
+          "root_budget_envelope_id": "30000000-0000-0000-0000-000000000001",
+          "root_budget": {
+            "usd_micros": 100,
+            "calls": 10
+          },
+          "parent_allocation_id": "10000000-0000-0000-0000-000000000001",
+          "child_allocation_id": "10000000-0000-0000-0000-000000000002",
+          "parent_agent_id": "20000000-0000-0000-0000-000000000001",
+          "child_agent_id": "20000000-0000-0000-0000-000000000002",
+          "movement": {
+            "kind": "allocate",
+            "usd_micros": 60,
+            "calls": 6
+          },
+          "parent_remainder": {
+            "usd_micros": 40,
+            "calls": 4
+          },
+          "child_remainder": {
+            "usd_micros": 60,
+            "calls": 6
+          }
+        },
+        "event_hash": "sha256:ac30cb8c9c1cfc21d676d0dea458a3d967f7e143fafaa0866c39af524fc7024e"
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "project_id": "00000000-0000-0000-0000-000000000684",
+        "allocation_id": "10000000-0000-0000-0000-000000000004",
+        "envelope_id": "30000000-0000-0000-0000-000000000001",
+        "permit_id": null,
+        "reservation_id": null,
+        "is_active": true,
+        "seq": 3,
+        "transition": "partition_allocate",
+        "metric": "conserved_limits",
+        "amount": 61,
+        "unit": "limits",
+        "idempotency_key": "fixture:3",
+        "ts": "2026-12-14T12:00:03+00:00",
+        "previous_event_hash": "sha256:ac30cb8c9c1cfc21d676d0dea458a3d967f7e143fafaa0866c39af524fc7024e",
+        "conservation": {
+          "version": "keel.budget_partition_event.v2",
+          "root_allocation_id": "10000000-0000-0000-0000-000000000001",
+          "root_budget_envelope_id": "30000000-0000-0000-0000-000000000001",
+          "root_budget": {
+            "usd_micros": 100,
+            "calls": 10
+          },
+          "parent_allocation_id": "10000000-0000-0000-0000-000000000002",
+          "child_allocation_id": "10000000-0000-0000-0000-000000000004",
+          "parent_agent_id": "20000000-0000-0000-0000-000000000002",
+          "child_agent_id": "20000000-0000-0000-0000-000000000004",
+          "movement": {
+            "kind": "allocate",
+            "usd_micros": 61,
+            "calls": 7
+          },
+          "parent_remainder": {
+            "usd_micros": 0,
+            "calls": 0
+          },
+          "child_remainder": {
+            "usd_micros": 61,
+            "calls": 7
+          }
+        },
+        "event_hash": "sha256:c0c29bffe7dd48074c3f72a10ff730ceaffccf71733da90e20210aa018bedda1"
+      }
+    ],
+    "budget_partition_ledger_head": {
+      "version": "keel.budget_partition_ledger_head.v2",
+      "project_id": "00000000-0000-0000-0000-000000000684",
+      "first_seq": 1,
+      "last_seq": 3,
+      "event_count": 3,
+      "head_hash": "sha256:c0c29bffe7dd48074c3f72a10ff730ceaffccf71733da90e20210aa018bedda1",
+      "signed_at": "2026-12-14T12:00:00+00:00",
+      "signature_profile": "keel.ed25519.sha256_rfc8785.v1",
+      "issuer_key_id": "5e2b0a12fc918b5b",
+      "canonical_hash": "sha256:d482ac610ef3c172e3c2ec303edfc3d6d01bdec5dd8de66911019aea25491c86",
+      "signature": "ed25519:tznaIs1x6afUfNMiGqhVm7jwWrksmg8jgw/k7hRu5XlI9J26LKvlR54lnT6fmcoc8GDmuMg/ilfvhAzSVaHACA=="
+    }
+  },
+  "expected": {
+    "name": "budget.partition_ledger.v2",
+    "verdict": "disproved",
+    "reason_code": "BUDGET_PARTITION_LEDGER_V2_PARENT_EXHAUSTED",
+    "message": "partition event 3 gives a child more than its parent remainder"
+  }
+}
