@@ -15,7 +15,7 @@ This repository contains the wire-format specification, JSON schemas, and verifi
 |---|---|
 | Spec document version | 1.25.0 |
 | Permit wire format | `v1` |
-| Permit binding versions | `v1`-`v7` (`v6` frozen; `v7` additive/c7) |
+| Permit binding versions in the reference implementations | `v1` through `v9` |
 | Closure record format | `closure_v1`, `closure_v2` |
 | Chain entry hash format | `v1` |
 | Reference implementation | keel-api (Keel-internal, not publicly readable) |
@@ -101,16 +101,19 @@ Most JSON Schema (Draft 2020-12) files in [`schemas/`](schemas/) are generated f
 
 | Capability | Public contract |
 |---|---|
-| Permit binding canonicalization | `v1`-`v4` use the legacy Keel profile; `v5`-`v7` use RFC 8785 / JCS. |
+| Permit binding canonicalization | `v1`-`v4` use the legacy Keel profile; `v5` through `v9` use RFC 8785 / JCS. |
 | Frozen v6 boundary | `v6` remains byte-stable and keeps its exact resource-attributes contract. |
 | Additive v7/c7 binding | `v7` signs the v6 field set plus `authority_chain_digest`, `quota_reservation_id`, `subject_id`, `subject_type`, `account_id`, and `org_id`. |
+| Standing approval v8 binding | Adds `standing_approval_version_id` and `terms_digest` to the v7 fields for decisions that cite a standing approval. |
+| Managed MCP v9 binding | Adds `exact_action` to the v7 fields. Keel fills the tool, verified tool contract version, schema digest, MCP server target and argument commitment from the registered tool trace. Evaluated facts and accountability are committed through the signed resource-attributes hash where captured. |
+| Managed MCP dispatch attempt | The separately signed attempt covers the issuance decision digest, attempt ID, outbound request digest, destination, sequence and pre-send consumption. Provider outcomes and approvals use separate evidence. |
 | Permit v2 slot key lookup | For `v7` and later, account and registry-partition selection comes from signed permit bytes; unsigned manifest override is rejected. |
 | R4 ledger claims | `quota.reservation_linkage.v1` and `budget.partition_ledger.v1` define budget-allocation ledger evidence; unsigned quota linkage grades are anchor-contingent. |
 | Permit co-signature contract | `permit.co_signature.v1` verifies WebAuthn ES256 or EdDSA assertions bound by challenge to a Permit canonical hash; the verification contract describes evidence only. Keel's issuer does not currently accept co-signatures: issuer authority is contained and unsupported. |
 | Universal exact-action contract | `keel.permit_exact/v2`, semantic binding v2, fact-profile registry v2, and `verifier-claims.v2` define consequence-neutral structured verification without changing historical v0/v1 adjudication. This repository defines the contract; a runtime or verifier claims support only after its own compatible release. |
 | Certified-boundary evidence | Adapter certification, deployment assurance, and runtime enforcement proof are separate digest-bound artifacts with expiry and revocation. A connector label alone does not establish enforcement. |
 | Outcome evidence | Provider rejection, acceptance, and completion are separate claims. Provider completion remains a provider assertion unless independent outcome evidence is separately verified. |
-| Reference verifier status | The reference verifier verifies `v7` permit decisions and rejects unsigned account-selector drift. |
+| Reference verifier status | The reference verifier supports `v7`, `v8`, and `v9` decision bindings and rejects unsigned account-selector drift. A verifier predating a binding version reports it as unsupported. |
 | Bounded Work contract | Strict payment-only Work schemas and four claim contracts are published contract-first; coordinated API producer and public-verifier support are separate release gates. |
 | Permit-to-X presentation | Specific titles require a trusted semantic selector result; presentation artifacts cannot change authorization or verifier verdicts. |
 | Consequence registry | Exact certified tool names can add consequence-specific selectors, typed fact profiles, and human titles without rewriting historical registries; caller labels and titles are never selector inputs. |
