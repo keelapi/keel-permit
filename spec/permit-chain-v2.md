@@ -157,6 +157,7 @@ Compute `event_hash` as H of the whole row excluding only `event_hash`.
 | `signed_at` | ISO 8601 timestamp string, emitted in UTC |
 | `signature_profile` | String `keel.ed25519.sha256_rfc8785.v1` |
 | `issuer_key_id` | Nonempty string identifying the permit-binding signer |
+| `freshness_challenge` | Optional verifier-generated string copied from `ledger_freshness_challenge` on the export request |
 | `canonical_hash` | H of the whole head excluding only `canonical_hash` and `signature` |
 | `signature` | String `ed25519:` plus standard Base64 of the Ed25519 signature |
 
@@ -183,16 +184,38 @@ The signer is Keel's Permit-binding Ed25519 key, reached through the same
 binding-key helper used by the Permit path. A valid signature proves that this
 signer committed to the project, first and last sequence, event count, final
 hash, signing time, signature profile and issuer key identifier in the head.
-Together with the row hashes, it authenticates the exact exported history. It
-does not prove that the history was the newest one available at verification
-time.
+Together with the row hashes, it authenticates the exact exported history. A
+head without a verifier challenge does not prove that the history was newest.
 
 ### 5.1 Newest signed head
 
-There is no general newest-head rule in `budget.partition_ledger.v2`. An older
-signed export is internally valid and verifies on its own. The generic claim
-does not contact Keel, compare a trusted monotonic checkpoint or require a
-freshness token.
+For point-in-time freshness, a verifier generates a fresh, unpredictable value
+and sends it as `ledger_freshness_challenge` when requesting the export. The API
+accepts 16–256 Base64url-alphabet characters. The export job preserves the
+value. When the export is built, the signer takes the same per-project
+transaction advisory lock used by ledger appends, reads the current rows and
+adds the value as `freshness_challenge` before signing the head. The rows and
+head are exported while that lock is held. The challenge is therefore covered
+by `canonical_hash` and the Ed25519 signature.
+
+The verifier receives the challenge through a separate trusted channel: the
+value it generated and retained. It compares that value byte-for-byte with the
+signed head. Missing or different values reject with
+`FRESHNESS_CHALLENGE_MISMATCH`. A match reports `freshness: proven`: this head
+was the newest one Keel API could export when it answered that challenge. It
+says nothing about events written after that answer.
+
+A verifier can instead supply a trusted lowest acceptable `last_seq`. A valid
+signed head at or above the floor reports `freshness: floor_met`; a head below
+it rejects with `FRESHNESS_FLOOR_NOT_MET`. The floor proves only that the
+export reached that already trusted sequence. With both checks present, both
+must pass and the reported value is `proven`.
+
+If the verifier supplies neither input, completeness and conservation still
+verify and the claim reports `freshness: not_checked`. It never infers
+freshness merely because the head happens to carry someone else's challenge.
+Existing heads and exports therefore remain valid without being silently
+described as current.
 
 The local allowance reconnect check is narrower. It first verifies a
 closed signed site export, then requires the ledger to contain exactly one
@@ -213,10 +236,11 @@ failure has verdict `disproved`.
 
 ### 6.1 Select, order and authenticate
 
-1. Retain object rows from the array. With no object head and no row
-   carrying the exact v2 conservation version, emit no v2 claim. Otherwise
-   an absent object head or no retained rows gives `insufficient_evidence`
-   with `HEAD_MISSING`.
+1. Retain object rows from the array. With no object head, no row carrying the
+   exact v2 conservation version and no requested challenge or floor, emit no
+   v2 claim. If a challenge or floor was requested, or other v2 evidence is
+   present, an absent object head or no retained rows gives
+   `insufficient_evidence` with `HEAD_MISSING`.
 2. Reject any non-integer, boolean or nonpositive `seq` with
    `SEQUENCE_INVALID`. Sort by increasing sequence. Walk from expected 1.
    A larger sequence gives `SEQUENCE_MISSING` naming the expected number.
@@ -233,6 +257,16 @@ failure has verdict `disproved`.
 5. Check every predecessor and recomputed row digest in sorted order,
    including rows without conservation data. Compare the last declared
    digest to `head_hash`. Any discrepancy gives `SIGNED_HEAD_MISMATCH`.
+6. If an expected challenge was supplied, require an exact match with the
+   signed `freshness_challenge`; otherwise give
+   `FRESHNESS_CHALLENGE_MISMATCH`. An expected challenge or floor with no
+   ledger evidence gives `insufficient_evidence` with `HEAD_MISSING`.
+7. If a minimum sequence was supplied, require a positive non-boolean integer.
+   Invalid input gives `FRESHNESS_FLOOR_INVALID`. A signed `last_seq` below it
+   gives `FRESHNESS_FLOOR_NOT_MET`.
+8. On a supported replay, report `epistemic_state.freshness` as `proven` for a
+   matched challenge, `floor_met` for a satisfied floor without a challenge,
+   or `not_checked` when neither check was requested.
 
 Thus removing a middle sibling exposes a gap. Appending a contiguous extra
 row to an unchanged signed head gives `HEAD_INVALID`. Reusing a sequence
@@ -318,6 +352,18 @@ because a production document supplies its public key.
 | [C3](../test-vectors/permit-chain-v2/c3-edited-amount.json) | Change sequence 2 movement from 60 to 61 without updating hashes. | disproved · `SIGNED_HEAD_MISMATCH` |
 | [C4](../test-vectors/permit-chain-v2/c4-overallocated-grandchild.json) | Replace sequence 3 with a grandchild taking (61, 7) from (60, 6). Recompute and sign the head. | disproved · `PARENT_EXHAUSTED` |
 
+The freshness vectors derive from `keel-verifier` tests at revision `298d017`
+and the implementation at `285469d`. They reuse C1's rows and throwaway trust
+root. F1 supplies its replacement signed head; F2 uses that same head with a
+different retained challenge; F4 uses the original C1 head with no freshness
+input.
+
+| Vector | Verification input | Expected result |
+|---|---|---|
+| [F1](../test-vectors/permit-chain-v2/f1-freshness-proven.json) | Exact challenge carried in the signed replacement head. | supported · `freshness: proven` |
+| [F2](../test-vectors/permit-chain-v2/f2-challenge-mismatch.json) | Different expected challenge against F1's signed head. | disproved · `FRESHNESS_CHALLENGE_MISMATCH` |
+| [F4](../test-vectors/permit-chain-v2/f4-freshness-not-checked.json) | Original clean head; no challenge or floor requested. | supported · `freshness: not_checked` |
+
 Two additional scenario vectors document the experimental reconnect join.
 They are not standalone `budget.partition_ledger.v2` claim bodies: the named
 acceptance test generates its signed ledger, closed site export, trust object
@@ -365,9 +411,11 @@ defined here.
   Signed allocation evidence is emitted only when
   `KEEL_R4_RESERVATION_LEDGER=emit` is also enabled.
 - The proof establishes completeness against the supplied signed head and
-  conservation of the recorded money and call slices. It does not establish
-  that the head is newest, that every execution path recorded an event, or
-  that the person holding Keel's signing key behaved honestly.
+  conservation of the recorded money and call slices. A matched challenge
+  establishes point-in-time freshness only when Keel API answered that
+  challenge. It does not establish that the head stayed newest, that every
+  execution path recorded an event, or that the person holding Keel's signing
+  key behaved honestly.
 - `max_children` is a direct-parent grant check, including existing inactive
   grants. It is not recorded or replayed as a conserved ledger dimension.
 - Scopes, tools, data classes, domains and hours remain authority-subset rules;
@@ -380,11 +428,11 @@ defined here.
 
 ## 11. Open questions
 
-The current implementation does not choose a general newest-head mechanism.
-Possible future work includes a trusted monotonically published checkpoint, a
-fresh online head query, or an application-specific join to a separately
-closed evidence set such as the reconnect check in §5.1. Selecting or
-standardizing one of those options is outside this version.
+A public transparency log could provide a later, stronger, independently
+witnessed history and rollback signal. This version does not define or require
+one. It uses a request challenge for point-in-time freshness, a trusted
+sequence floor for lower-bound checking and an application-specific join for
+the reconnect check in §5.1.
 
 The reserved `execution_context` also leaves its schema, signer delegation,
 receiver receipt binding and any general offline verification claim open.

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "repository": "keel-verifier",
+    "revision": "298d017",
+    "file": "tests/test_budget_partition_ledger_v2.py",
+    "test": "test_f1_matching_export_challenge_proves_freshness"
+  },
+  "base": "c1-clean.json",
+  "document_patch": {
+    "budget_partition_ledger_head": {
+      "version": "keel.budget_partition_ledger_head.v2",
+      "project_id": "00000000-0000-0000-0000-000000000684",
+      "first_seq": 1,
+      "last_seq": 3,
+      "event_count": 3,
+      "head_hash": "sha256:83f5d73bfaaad8724ec3ad0ee77d50f84a099646980f2dd40ed263e7f19f71b6",
+      "signed_at": "2026-12-14T12:00:00+00:00",
+      "signature_profile": "keel.ed25519.sha256_rfc8785.v1",
+      "issuer_key_id": "5e2b0a12fc918b5b",
+      "freshness_challenge": "f1_ledger_freshness_challenge_0123456789abcdef",
+      "canonical_hash": "sha256:fabd97674cd1e5507cbb39ed60e07b410421cc8adce5f7cc78c76e0677f389f2",
+      "signature": "ed25519:CMPqZoiX+cbXuGxtVlmU5CR57zUWEQQZ3Xu94l6GOBRCtWzcNHwM34dLENvqS/coWA0LUBWJmpC56HzDVD1KDg=="
+    }
+  },
+  "verification": {
+    "expected_freshness_challenge": "f1_ledger_freshness_challenge_0123456789abcdef"
+  },
+  "expected": {
+    "name": "budget.partition_ledger.v2",
+    "verdict": "supported",
+    "reason_code": "BUDGET_PARTITION_LEDGER_V2_CONSERVED",
+    "message": "verified 3 conserved partition events across 1 root budget(s)",
+    "epistemic_state": {
+      "freshness": "proven"
+    }
+  }
+}
