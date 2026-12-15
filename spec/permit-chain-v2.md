@@ -9,9 +9,12 @@ only 40 and 4 remain for the parent and its other helpers. The first helper
 can divide its own 60 and 6 again. The same rule applies at each level.
 Retrying the same grant or restarting the helper does not create another slice.
 
-A parent can also limit how many direct children it creates. That limit is
-checked when granting authority. It is not a third balance in the signed
-ledger. An offline reader can verify the recorded money and call movements
+A parent can also limit how many direct children it creates. Every parent in
+the tree is checked against its own direct-child limit, and replaying a grant
+does not create a second child. This is the implemented child-count guarantee;
+child count is not a fungible tree-wide pool. It is checked when granting
+authority and is not a third balance in the signed ledger. An offline reader
+can verify the recorded money and call movements
 against a trusted signed head. The reader cannot infer how many helpers ran,
 whether every real action was recorded, or whether an external effect occurred.
 
@@ -26,7 +29,7 @@ It does not change the Permit wire version or define multi-party signatures.
 | Money | Allocate positive integer millionths of a US dollar within the child envelope and the immediate parent's available balance. | Track `usd_micros`. |
 | Calls | A finite parent call cap requires a positive child call allocation within its remaining calls. A missing cap is not zero. | Track `calls` for finite paired budgets. |
 | Child count | When set, `max_children` bounds direct grants per project and parent edge. Count existing grants, including inactive ones, before adding one. A child policy cannot increase the parent's bound. | No count field or count verdict. |
-| Scopes, tools, data classes, domains and hours | Preserve existing authority comparisons. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
+| Scopes, tools, data classes, domains and hours | Preserve the existing `action_verbs`, `action_classes`, `resources`, `data_classes` and `constraints` comparisons. Tool authority remains represented by the applicable verb and resource scope. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
 
 The grant path applies allocation enforcement only in the mode above, for a
 child with a parent edge and a budget partition. Child-count policy is a
@@ -58,6 +61,22 @@ Reconciliation processes inactive lineages deepest first, including on
 export. The release row records the unused pair once. Its timestamp need
 not be the expiry instant. Replay consumes the recorded releases and does
 not infer them from a local clock.
+
+The first conserved-limits branch applies those rules to child allocation,
+reattachment, spend and release. The newer local allowance branch additionally
+makes an ordinary fresh allowed Permit reserve from the agent's delegated
+remainder, including one call when calls are finite. A
+denied request takes no reservation. Revalidation of the same Permit uses the
+reservation stored on that Permit instead of taking a second reservation.
+This distinction matters: a normal Permit on the earlier branch did not yet
+use the delegated remainder in this complete way.
+
+That newer branch also has an experimental offline path. It reserves an
+already-created helper slice before disconnection. On reconnect it charges
+each verified signed allowed report once, using `inspection:` followed by the
+report digest as the ledger idempotency key. Retrying reconciliation produces
+no additional charge. Revocation and expiry still return only unused amounts;
+money and calls already spent remain charged.
 
 ## 4. Export and event format
 
@@ -160,6 +179,30 @@ equal to `permit_binding_signing`. Apply these filters before counting matches.
   beginning with `ed25519:`. Decode its standard Base64 suffix as a raw
   Ed25519 public key. The signature decoder also accepts bare Base64.
 
+The signer is Keel's Permit-binding Ed25519 key, reached through the same
+binding-key helper used by the Permit path. A valid signature proves that this
+signer committed to the project, first and last sequence, event count, final
+hash, signing time, signature profile and issuer key identifier in the head.
+Together with the row hashes, it authenticates the exact exported history. It
+does not prove that the history was the newest one available at verification
+time.
+
+### 5.1 Newest signed head
+
+There is no general newest-head rule in `budget.partition_ledger.v2`. An older
+signed export is internally valid and verifies on its own. The generic claim
+does not contact Keel, compare a trusted monotonic checkpoint or require a
+freshness token.
+
+The local allowance reconnect check is narrower. It first verifies a
+closed signed site export, then requires the ledger to contain exactly one
+matching `spend` for each signed allowed offline report. The spend key is
+`inspection:` plus the signed report digest. A valid ledger captured before
+the latest debit therefore fails that joined check with
+`missing or changed offline debit`; duplicate or unmatched debits fail too.
+This proves completeness relative to that closed site export, not that the
+head is globally newest.
+
 ## 6. Offline verification
 
 Evaluate the bundle body with its trusted manifest. The subject is
@@ -197,6 +240,11 @@ gives `SEQUENCE_DUPLICATE`. Editing a movement without replacing its signed
 commitment gives `SIGNED_HEAD_MISMATCH`. There is no separate sibling list
 against which to detect an omission or addition in a newly signed, internally
 consistent history.
+
+The verifier sorts rows by `seq` before these checks. Merely changing the JSON
+array order does not fail. Changing sequence values so that they duplicate,
+skip or conflict with the signed chain fails with `SEQUENCE_DUPLICATE`,
+`SEQUENCE_MISSING` or `SIGNED_HEAD_MISMATCH`, as applicable.
 
 ### 6.2 Replay the allocations
 
@@ -270,10 +318,73 @@ because a production document supplies its public key.
 | [C3](../test-vectors/permit-chain-v2/c3-edited-amount.json) | Change sequence 2 movement from 60 to 61 without updating hashes. | disproved · `SIGNED_HEAD_MISMATCH` |
 | [C4](../test-vectors/permit-chain-v2/c4-overallocated-grandchild.json) | Replace sequence 3 with a grandchild taking (61, 7) from (60, 6). Recompute and sign the head. | disproved · `PARENT_EXHAUSTED` |
 
+Two additional scenario vectors document the experimental reconnect join.
+They are not standalone `budget.partition_ledger.v2` claim bodies: the named
+acceptance test generates its signed ledger, closed site export, trust object
+and key manifest at runtime.
+
+| Vector | Source and change | Expected result |
+|---|---|---|
+| [R1](../test-vectors/permit-chain-v2/r1-stale-ledger-before-debit.json) | Local acceptance test `test_three_helpers_conserve_one_allowance` at `keel-agents` revision `0c551e0`; give `verify_allowance` the genuine signed ledger captured before reconciliation. | joined reconnect verification rejects it with `missing or changed offline debit` |
+| [R2](../test-vectors/permit-chain-v2/r2-duplicate-offline-report.json) | The same test and the inspection collector behavior added at `keel-api` revision `f5cf9dcda`; repeat an allocation-backed signed report or reconciliation. | repeated upload is rejected as `duplicate allocation report`; reconciliation retry records zero new debits |
+
 ## 9. Reserved for execution context
 
-The optional field `execution_context` is reserved and **not yet implemented**.
-It would identify the decision mode (`Online` or `Offline`), decision maker,
-approval method and signed lease reference. An `Offline` decision must be
-provable against that lease. This reservation defines no current wire
-requirement, runtime behavior or verifier claim.
+The optional field `execution_context` is reserved and **not yet normative or
+implemented in the Permit format**. It may identify the decision mode
+(`Online` or `Offline`), who made the decision, how it was approved and the
+signed lease under which it was made. An `Offline` value must be provable
+against that lease; a label alone is not evidence.
+
+One local experimental demo carries these optional fields in a signed
+inspection lease, not in a Permit:
+
+- `allocation.allocation_id` and `allocation.parent_allocation_id`;
+- `allocation.cap_usd_micros` and `allocation.cap_calls`;
+- `demo_prices_usd_micros`, mapping a model name to a synthetic price per
+  admitted invocation.
+
+In that demo `uses` equals `cap_calls`. A signed allowed report includes
+`cost_usd_micros`; reconnect records its local debit exactly once using the
+signed report digest. The price is synthetic and demonstrates accounting, not
+a purchase, provider invoice or external charge.
+
+This reservation follows the dispatch-proof design boundary. An online
+receiver can rely on an API-signed, single-use dispatch proof for exact bytes.
+The existing offline site instead preserves the issuer-signed lease, local
+decision and receiver evidence and reconciles them after reconnect. It does
+not mint an online dispatch proof while disconnected. Any future offline
+dispatch signer would need explicit issuer delegation to that enforcer key and
+the receiver would still have to validate the decision, scope, digest and
+remaining allocation. No such Permit field, delegation or verifier claim is
+defined here.
+
+## 10. Limits
+
+- Conservation is enforced only when `KEEL_R4_ALLOCATION_ENFORCE=enforce`.
+  Signed allocation evidence is emitted only when
+  `KEEL_R4_RESERVATION_LEDGER=emit` is also enabled.
+- The proof establishes completeness against the supplied signed head and
+  conservation of the recorded money and call slices. It does not establish
+  that the head is newest, that every execution path recorded an event, or
+  that the person holding Keel's signing key behaved honestly.
+- `max_children` is a direct-parent grant check, including existing inactive
+  grants. It is not recorded or replayed as a conserved ledger dimension.
+- Scopes, tools, data classes, domains and hours remain authority-subset rules;
+  this claim does not replay them.
+- A supported result proves neither delivery nor an external effect. A signed
+  decision, reservation or debit is not a receiver receipt.
+- The experimental offline allowance and its synthetic price have been shown
+  locally in one demo. They do not change the Permit format or establish a
+  general offline execution proof.
+
+## 11. Open questions
+
+The current implementation does not choose a general newest-head mechanism.
+Possible future work includes a trusted monotonically published checkpoint, a
+fresh online head query, or an application-specific join to a separately
+closed evidence set such as the reconnect check in §5.1. Selecting or
+standardizing one of those options is outside this version.
+
+The reserved `execution_context` also leaves its schema, signer delegation,
+receiver receipt binding and any general offline verification claim open.
