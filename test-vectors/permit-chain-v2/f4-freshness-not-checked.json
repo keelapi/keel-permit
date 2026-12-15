@@ -13,7 +13,8 @@
     "reason_code": "BUDGET_PARTITION_LEDGER_V2_CONSERVED",
     "message": "verified 3 conserved partition events across 1 root budget(s)",
     "epistemic_state": {
-      "freshness": "not_checked"
+      "freshness": "not_checked",
+      "helper_count": "not_recorded"
     }
   }
 }

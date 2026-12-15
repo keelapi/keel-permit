@@ -9,14 +9,14 @@ only 40 and 4 remain for the parent and its other helpers. The first helper
 can divide its own 60 and 6 again. The same rule applies at each level.
 Retrying the same grant or restarting the helper does not create another slice.
 
-A parent can also limit how many direct children it creates. Every parent in
-the tree is checked against its own direct-child limit, and replaying a grant
-does not create a second child. This is the implemented child-count guarantee;
-child count is not a fungible tree-wide pool. It is checked when granting
-authority and is not a third balance in the signed ledger. An offline reader
-can verify the recorded money and call movements
-against a trusted signed head. The reader cannot infer how many helpers ran,
-whether every real action was recorded, or whether an external effect occurred.
+A parent can also limit how many direct helpers it creates. Every parent in
+the tree is checked against its own direct-helper limit. A recorded helper
+consumes one slot, and replaying or restarting the same helper does not consume
+another. Revocation and expiry do not return that slot. Child count is not a
+fungible tree-wide pool: each parent has its own signed direct-helper balance.
+An offline reader can verify the recorded money, call and helper movements
+against a trusted signed head. The reader cannot infer whether a process was
+started outside the recorded Keel path or whether an external effect occurred.
 
 This profile describes the existing `budget.partition_ledger.v2` claim in
 claim registry v10. It covers the allocation evidence in a bundle body.
@@ -28,13 +28,14 @@ It does not change the Permit wire version or define multi-party signatures.
 |---|---|---|
 | Money | Allocate positive integer millionths of a US dollar within the child envelope and the immediate parent's available balance. | Track `usd_micros`. |
 | Calls | A finite parent call cap requires a positive child call allocation within its remaining calls. A missing cap is not zero. | Track `calls` for finite paired budgets. |
-| Child count | When set, `max_children` bounds direct grants per project and parent edge. Count existing grants, including inactive ones, before adding one. A child policy cannot increase the parent's bound. | No count field or count verdict. |
+| Helper count | When set, `max_children` bounds direct grants per project and parent edge. Count existing grants, including inactive ones, before adding one. | Track optional `helpers` in the same root, movement and remainder objects. Each recorded allocation consumes one parent slot. |
 | Scopes, tools, data classes, domains and hours | Preserve the existing `action_verbs`, `action_classes`, `resources`, `data_classes` and `constraints` comparisons. Tool authority remains represented by the applicable verb and resource scope. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
 
 The grant path applies allocation enforcement only in the mode above, for a
-child with a parent edge and a budget partition. Child-count policy is a
-separate grant check. The root must have a call cap for paired conservation
-events. No token balance is introduced. Keep the customer value pool in
+child with a parent edge and a budget partition. Spawn-time helper enforcement
+stays in the authority-grant path; the ledger records and proves that decision
+rather than adding a second gate. The root must have a call cap for paired
+conservation events. No token balance is introduced. Keep the customer value pool in
 [Permit to Work v2 §3](permit-to-work-v2.md) separate from AI compute spend.
 
 ## 3. Taking, spending and returning a slice
@@ -62,6 +63,14 @@ export. The release row records the unused pair once. Its timestamp need
 not be the expiry instant. Replay consumes the recorded releases and does
 not infer them from a local clock.
 
+Helper slots have a different lifecycle because the existing grant rule counts
+all direct grants, including revoked and expired grants. For a parent with a
+recorded limit, `remaining_helpers = max_children - recorded direct helpers`.
+An allocation retry or restart reuses its existing row and idempotency key.
+Revocation or expiry records zero helper movement, leaves the parent's helper
+remainder unchanged and sets the inactive child's own remaining helper
+authority to zero. It does not return the parent's used slot.
+
 The first conserved-limits branch applies those rules to child allocation,
 reattachment, spend and release. The newer local allowance branch additionally
 makes an ordinary fresh allowed Permit reserve from the agent's delegated
@@ -87,12 +96,20 @@ rows) and, when available, `budget_partition_ledger_head` (one object).
 A head requires at least one conservation payload and a stored hash on
 every row. Multiple roots can share a project sequence.
 
+Helper evidence is emitted only when the allocation can be linked
+unambiguously to the `AuthorityGrant` that carries its `max_children` value.
+Child allocations use their exact `authority_edge_digest`; a root is matched
+by project, agent and budget envelope. Missing or ambiguous linkage leaves the
+older money-and-calls shape intact. The verifier then reports helper count as
+`not_recorded` rather than treating absence as zero.
+
 ### 4.1 Event object
 
 The table describes emitted JSON. Section 6 specifies which fields affect
-the verdict. UUIDs are strings. A pair is an object with `usd_micros` and
-`calls`, both nonnegative JSON integers. Booleans are not integers. A digest
-is `sha256:` followed by 64 lowercase hexadecimal digits.
+the verdict. UUIDs are strings. A balance is an object with `usd_micros` and
+`calls`, both nonnegative JSON integers, plus optional nonnegative integer
+`helpers`. Booleans are not integers. A digest is `sha256:` followed by 64
+lowercase hexadecimal digits.
 
 | Field | Type and emitted meaning |
 |---|---|
@@ -117,12 +134,17 @@ is `sha256:` followed by 64 lowercase hexadecimal digits.
 |---|---|
 | `version` | String `keel.budget_partition_event.v2` |
 | `root_allocation_id`, `root_budget_envelope_id` | UUIDs of the tree root and its envelope |
-| `root_budget` | Original root pair, repeated on every movement |
+| `root_budget` | Original root balance, repeated on every movement |
 | `parent_allocation_id`, `parent_agent_id` | Immediate parent's allocation and principal UUIDs, both null at the root |
 | `child_allocation_id`, `child_agent_id` | Affected allocation and principal UUIDs, including the root itself on creation |
-| `movement` | Pair with one additional string field `kind`, one of `root`, `allocate`, `spend`, `release` |
-| `parent_remainder` | Immediate parent's pair after the movement, null at root creation |
-| `child_remainder` | Affected allocation's pair after the movement |
+| `movement` | Balance with one additional string field `kind`, one of `root`, `allocate`, `spend`, `release` |
+| `parent_remainder` | Immediate parent's balance after the movement, null at root creation |
+| `child_remainder` | Affected allocation's balance after the movement |
+
+A root movement's helper value equals its direct-helper limit. `allocate`
+moves exactly one helper slot from the immediate parent while establishing the
+child's own direct-helper limit in `child_remainder`. `spend` and `release`
+move zero helpers. Older valid records omit `helpers` from every balance.
 
 ### 4.3 Ordering and idempotency
 
@@ -158,6 +180,7 @@ Compute `event_hash` as H of the whole row excluding only `event_hash`.
 | `signature_profile` | String `keel.ed25519.sha256_rfc8785.v1` |
 | `issuer_key_id` | Nonempty string identifying the permit-binding signer |
 | `freshness_challenge` | Optional verifier-generated string copied from `ledger_freshness_challenge` on the export request |
+| `helper_count_complete` | Optional Boolean. True only when every exact v2 partition row carries helper balances and every child authority grant in the project has a linked allocation represented by an `allocate` event in this export |
 | `canonical_hash` | H of the whole head excluding only `canonical_hash` and `signature` |
 | `signature` | String `ed25519:` plus standard Base64 of the Ed25519 signature |
 
@@ -183,7 +206,8 @@ equal to `permit_binding_signing`. Apply these filters before counting matches.
 The signer is Keel's Permit-binding Ed25519 key, reached through the same
 binding-key helper used by the Permit path. A valid signature proves that this
 signer committed to the project, first and last sequence, event count, final
-hash, signing time, signature profile and issuer key identifier in the head.
+hash, signing time, signature profile, issuer key identifier and any optional
+freshness or helper-completeness fields in the head.
 Together with the row hashes, it authenticates the exact exported history. A
 head without a verifier challenge does not prove that the history was newest.
 
@@ -283,20 +307,32 @@ skip or conflict with the signed chain fails with `SEQUENCE_DUPLICATE`,
 ### 6.2 Replay the allocations
 
 Start with empty allocation, root-budget and root-spend maps. Use allocation
-IDs across the whole document. Compare and add pairs component by component.
-For each authenticated row in sequence order apply these rules.
+IDs across the whole document. Compare and add money and calls component by
+component. Before replay, inspect every exact v2 conservation row. Helper count
+is `recorded` only if the signed head contains `helper_count_complete: true`
+and every such row carries nonnegative integer `helpers` in root budget,
+movement and child remainder, and in parent remainder whenever a parent
+exists. At export time, Keel API sets the signed completeness field true only
+after comparing every child authority grant in the project with its exact
+authority-linked allocation and an `allocate` event for that allocation.
+Otherwise replay money and calls normally and report helper count as
+`not_recorded`; never infer a zero helper limit. For each authenticated row in
+sequence order apply these rules.
 
 1. Without an object `conservation`, return `EVENT_INVALID` if the transition
    begins with `partition_`, otherwise skip the row. Skip objects with a
    different conservation version. Count each exact v2 object.
 2. Require nonempty string root and child allocation IDs, a string child
    agent ID, outer `allocation_id` equal to the child ID, valid root budget
-   and child remainder pairs, and a movement object with a valid pair.
+   and child remainder balances, and a movement object with valid money and
+   calls.
    Failure gives `EVENT_INVALID`.
 3. For `root`, require a null or absent parent allocation ID, child ID equal
    to root ID and a previously unseen allocation ID, else `EVENT_INVALID`.
    Movement and child remainder must both equal the root budget, else
-   `ROOT_TOTAL_INVALID`. Store that budget, zero spend and an active root
+   `ROOT_TOTAL_INVALID`. When helper count is recorded, its root movement and
+   child remainder must also equal the root helper limit, else
+   `HELPER_BALANCE_INVALID`. Store that budget, zero spend and an active root
    allocation with its agent, no parent and the full balance. Continue.
 4. For all other kinds, require an existing string parent allocation ID or
    return `PARENT_MISSING`. A different root ID or root budget gives
@@ -308,20 +344,23 @@ For each authenticated row in sequence order apply these rules.
 
 | Kind | Checks and state changes, in order |
 |---|---|
-| `allocate` | Require a fresh child ID and active parent or return `EVENT_INVALID`. If either amount exceeds the parent's remaining balance, return `PARENT_EXHAUSTED`. Subtract the pair from the parent. Record an active child with this pair, root, parent and agent. |
-| `spend` | Require an existing active child with matching parent and child agent or return `EVENT_INVALID`. If either amount exceeds its balance, return `SPEND_EXCEEDED`. Subtract from the child and add to cumulative root spend. Leave the parent unchanged. |
-| `release` | Require the same child identity and activity checks as spend. Require the movement to equal the entire unused child pair or return `RELEASE_INVALID`. Add it to the parent, zero the child and mark it inactive. Keep all spend charged. |
+| `allocate` | Require a fresh child ID and active parent or return `EVENT_INVALID`. If money or calls exceed the parent's remaining balance, return `PARENT_EXHAUSTED`. When helper count is recorded, require movement `helpers` equal to 1, at least one parent helper remaining and the child's helper limit no greater than its parent's limit; otherwise return `HELPER_LIMIT_EXCEEDED` or `HELPER_BALANCE_INVALID`. Subtract money, calls and one parent helper slot. Record the child's own helper limit. |
+| `spend` | Require an existing active child with matching parent and child agent or return `EVENT_INVALID`. If money or calls exceed its balance, return `SPEND_EXCEEDED`. Subtract from the child and add to cumulative root spend. Helper movement must be zero and both helper remainders unchanged, or return `HELPER_BALANCE_INVALID`. |
+| `release` | Require the same child identity and activity checks as spend. Require money and calls to equal the entire unused child pair or return `RELEASE_INVALID`. Add them to the parent, zero the child and mark it inactive. Helper movement must be zero, the parent's helper remainder must stay unchanged and the inactive child's remaining helper authority must become zero, or return `HELPER_BALANCE_INVALID`. Keep all spend and the parent's used helper slot charged. |
 
 For each root, sum every allocation remainder in that tree, including the
 root itself, and add cumulative spend. Inequality with the original pair gives
 `ROOT_TOTAL_INVALID`. Without roots or without v2 movements return
 `insufficient_evidence` with `EVENTS_MISSING`. Otherwise return `supported`
-with `CONSERVED`.
+with `CONSERVED`. A supported claim reports
+`epistemic_state.helper_count` as `recorded` or `not_recorded`. When recorded,
+`helper_count_summary` is the sum of direct helpers used across allocations
+followed by the sum of their local limits, for example `3 of 3 used`.
 
 The reader hashes all fields but replays only the fields above. It does
 not parse IDs as UUIDs, require strictly positive movements, cross-check
 the outer amount against movement, or independently validate project,
-envelope, grant, timestamps on rows, idempotency keys or child quotas.
+envelope, grant, timestamps on rows or idempotency keys.
 Only allocation requires an active parent. No extra descendant check runs
 on release. These distinctions matter when reproducing verdicts.
 
@@ -333,7 +372,10 @@ Existing v1 records remain valid under their original rules. Keep
 [Verifier Claims v0](verifier-claims-v0.md) pack pins, reservation linkage
 and `budget.partition_ledger.v1` cap replay unchanged. Evaluate the v2
 claim separately when its evidence is present. A supported v2 result
-does not grant authority or change any v1 verdict.
+does not grant authority or change any v1 verdict. A v2 export created before
+helper balances were emitted still verifies its money and calls, with
+`epistemic_state.helper_count: not_recorded`; it never silently gains a helper
+count proof.
 
 ## 8. Test vectors
 
@@ -363,6 +405,18 @@ input.
 | [F1](../test-vectors/permit-chain-v2/f1-freshness-proven.json) | Exact challenge carried in the signed replacement head. | supported · `freshness: proven` |
 | [F2](../test-vectors/permit-chain-v2/f2-challenge-mismatch.json) | Different expected challenge against F1's signed head. | disproved · `FRESHNESS_CHALLENGE_MISMATCH` |
 | [F4](../test-vectors/permit-chain-v2/f4-freshness-not-checked.json) | Original clean head; no challenge or floor requested. | supported · `freshness: not_checked` |
+
+The helper-count vectors derive from the tests-first API revision `ed0a44425`
+and verifier revision `0f0aa13`, with verifier behavior implemented at
+`45de1d6`. G1 is the real verifier fixture and throwaway public test key. G2
+records the actual authority-grant refusal and absence of a fourth allocation
+event. G4 applies the two mutations used by the parametrized verifier test.
+
+| Vector | Source and change | Expected result |
+|---|---|---|
+| [G1](../test-vectors/permit-chain-v2/g1-helper-count-clean.json) | A parent with helper limit 3 records three distinct child allocations. | supported · `helper_count: recorded` · `3 of 3 used` |
+| [G2](../test-vectors/permit-chain-v2/g2-fourth-helper-refused.json) | The API retries a fourth, well-formed grant after three direct helpers. | grant refused with `authority_chain.max_children_exceeds_parent`; signed ledger remains at three helper allocations |
+| [G4](../test-vectors/permit-chain-v2/g4-helper-tampering.json) | Remove one helper event, or edit the signed helper limit from 3 to 4. | disproved · `SEQUENCE_MISSING` or `SIGNED_HEAD_MISMATCH` |
 
 Two additional scenario vectors document the experimental reconnect join.
 They are not standalone `budget.partition_ledger.v2` claim bodies: the named
@@ -411,13 +465,19 @@ defined here.
   Signed allocation evidence is emitted only when
   `KEEL_R4_RESERVATION_LEDGER=emit` is also enabled.
 - The proof establishes completeness against the supplied signed head and
-  conservation of the recorded money and call slices. A matched challenge
+  conservation of the recorded money, call and direct-helper balances. A
+  matched challenge
   establishes point-in-time freshness only when Keel API answered that
   challenge. It does not establish that the head stayed newest, that every
   execution path recorded an event, or that the person holding Keel's signing
   key behaved honestly.
-- `max_children` is a direct-parent grant check, including existing inactive
-  grants. It is not recorded or replayed as a conserved ledger dimension.
+- `max_children` is a direct-parent rule. The signed helper proof covers only
+  helpers represented by linked allocation events. At export, Keel API checks
+  every child authority grant in that project for such a representation and
+  binds the result in `helper_count_complete`. A missing or ambiguous link, or
+  a head that predates this field, reports `helper_count: not_recorded`. This
+  still does not prove that no process was created outside Keel's authority
+  path or that the holder of the signing key reported honestly.
 - Scopes, tools, data classes, domains and hours remain authority-subset rules;
   this claim does not replay them.
 - A supported result proves neither delivery nor an external effect. A signed
