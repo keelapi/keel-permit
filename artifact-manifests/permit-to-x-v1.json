@@ -1325,7 +1325,7 @@
     {
       "id": "keel.permit_to_work.v2.spec",
       "path": "spec/permit-to-work-v2.md",
-      "sha256": "39673125948a2256079064a5c333ba6330af2026461d32188b222126380041ea"
+      "sha256": "cba96a906e91636af4735ed346efd33d6693629fbe64c59ec994bdb4d0e3fcd1"
     },
     {
       "id": "permit-to-x.test-vectors.permit-to-work-contract.v2",

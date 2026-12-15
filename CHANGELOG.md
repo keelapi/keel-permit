@@ -32,6 +32,14 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
     deterministically, and `tools/check_generate_text_v2_contract.py` guards
     them.
 
+### Changed
+
+- Clarify what the ten Work action-authority `cross_checks` can establish:
+  §9 of `spec/permit-to-work-v2.md` classifies them as structural checks,
+  evidence reconstruction within the declared scope, or runtime obligations,
+  and links the relevant recipes. §4 now links the signed pre-effect
+  `keel.work_dispatch_boundary.v2` record and its verification recipe.
+
 ## [1.25.0] — 2026-12-03
 
 ### Added
