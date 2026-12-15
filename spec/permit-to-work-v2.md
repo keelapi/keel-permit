@@ -241,8 +241,8 @@ A passing structural check never stands in for a runtime obligation.
 | 9 | use and customer-value reservation must succeed atomically before an executable allow child is published | runtime obligation | not fully establishable from recorded evidence today. Atomicity is a property of the committing transaction, not of one snapshot or of a reconstructed event chain. |
 | 10 | final dispatch must recheck root, authority, child, delegation, principal, credential, approval, policy, reservation, revocation, expiry, and exact provider-body binding | evidence reconstruction + runtime obligation | a signed pre-effect [`work-dispatch-boundary-v2`](../schemas/work-dispatch-boundary-v2.schema.json) record and its [verification recipe](../semantics/work/execution_authorized_at_boundary_v2.json). The record reports the boundary `liveness` and Policy snapshot; it does not establish that no unrecorded path reached the provider. |
 
-Entries 8 and 9 cannot be fully established from recorded evidence today. A
-verifier MUST NOT report either as established by a snapshot that contains no
-evidence of the ledger ownership or the atomic commit. Where an entry spans
+Entries 8 and 9 cannot be fully established from the evidence defined by
+`work-chain.v2`. Neither a snapshot nor a reconstructed event chain establishes
+actual ledger separation or transaction atomicity. Where an entry spans
 categories, the runtime obligation remains even when the signed evidence
 satisfies its structural or reconstruction part.
