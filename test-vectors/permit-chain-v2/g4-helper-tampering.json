@@ -1,0 +1,26 @@
+{
+  "source": {
+    "repository": "keel-verifier",
+    "revision": "0f0aa13",
+    "implementation_revision": "45de1d6",
+    "file": "tests/test_budget_partition_ledger_v2.py",
+    "test": "test_g4_helper_tampering_is_rejected"
+  },
+  "base": "g1-helper-count-clean.json",
+  "cases": [
+    {
+      "mutation": "remove event with sequence 3 and retain the signed head",
+      "expected": {
+        "verdict": "disproved",
+        "reason_code": "BUDGET_PARTITION_LEDGER_V2_SEQUENCE_MISSING"
+      }
+    },
+    {
+      "mutation": "change sequence 1 root_budget.helpers from 3 to 4 without replacing its hashes or signed head",
+      "expected": {
+        "verdict": "disproved",
+        "reason_code": "BUDGET_PARTITION_LEDGER_V2_SIGNED_HEAD_MISMATCH"
+      }
+    }
+  ]
+}

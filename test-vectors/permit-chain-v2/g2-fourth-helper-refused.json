@@ -1,0 +1,23 @@
+{
+  "source": {
+    "repository": "keel-api",
+    "revision": "ed0a44425",
+    "implementation_revision": "0d91b86f8",
+    "file": "tests/test_signed_allocation_ledger_child_count.py",
+    "test": "test_g2_fourth_helper_refused_and_absent_from_record"
+  },
+  "base": "g1-helper-count-clean.json",
+  "attempt": {
+    "parent_max_children": 3,
+    "existing_distinct_helpers": 3,
+    "requested_helper_number": 4,
+    "request_well_formed": true
+  },
+  "expected": {
+    "grant_verdict": "refused",
+    "reason_code": "authority_chain.max_children_exceeds_parent",
+    "recorded_allocate_events": 3,
+    "recorded_helpers_used": 3,
+    "recorded_helper_limit": 3
+  }
+}
