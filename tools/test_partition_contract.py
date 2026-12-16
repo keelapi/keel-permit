@@ -14,3 +14,9 @@ def test_signed_fixture_builder_warnings():
     for name in ("build_scope_faithfulness_fixtures.py", "build_scope_faithfulness_verifier_fixtures.py",
                  "build_step4_permit_claim_fixtures.mjs"):
         assert "Do not rerun" in (ROOT / "scripts" / name).read_text().splitlines()[1]
+
+
+if __name__ == "__main__":
+    test_partition_artifact_locations()
+    test_signed_fixture_builder_warnings()
+    print("partition contract checks passed")

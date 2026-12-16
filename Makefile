@@ -20,6 +20,7 @@ test:
 	python3 tools/check_fact_profile_freeze.py
 	python3 tools/check_presentation_identity_collisions.py
 	python3 tools/check_review_document_templates.py
+	python3 tools/test_partition_contract.py
 	python3 test-vectors/action_classification_derivation/v1/reference_executor.py
 	python3 test-vectors/claim_registry_chain/v1/reference_executor.py
 	python3 test-vectors/universal_verification_promotion/v1/reference_executor.py
