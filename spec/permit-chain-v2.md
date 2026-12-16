@@ -205,7 +205,7 @@ equal to `permit_binding_signing`. Apply these filters before counting matches.
 
 The signer is Keel's Permit-binding Ed25519 key, reached through the same
 binding-key helper used by the Permit path. A valid signature proves that this
-signer committed to the project, first and last sequence, event count, final
+signer committed to the project (require the head’s `project_id` to match the bundle and rows), first and last sequence, event count, final
 hash, signing time, signature profile, issuer key identifier and any optional
 freshness or helper-completeness fields in the head.
 Together with the row hashes, it authenticates the exact exported history. A
