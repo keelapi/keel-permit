@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Do not rerun. The live claim_registry/v0.json changed and rebuilding reorders corpus.json and rewrites signed fixtures.
 """Build public Step 2 scope-faithfulness negative and edge fixtures.
 
 The promoted negative and edge fixtures are part of the public verifier-claim

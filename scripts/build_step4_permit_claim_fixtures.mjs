@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Do not rerun. The live claim_registry/v0.json changed and rebuilding reorders corpus.json and rewrites signed fixtures.
 // Build deterministic Step 4 permit-claim baseline fixtures.
 
 import crypto from "node:crypto";

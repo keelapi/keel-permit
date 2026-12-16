@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
+# Do not rerun. The live claim_registry/v0.json changed and rebuilding reorders corpus.json and rewrites signed fixtures.
 """Build the Step 2 scope-faithfulness baseline fixtures.
 
 The script is deterministic by construction: keys are derived from fixed
 test-only Ed25519 seeds, timestamps and UUIDs are constants, JSON output uses
 sorted keys plus fixed indentation, and all hashes/signatures are recomputed
-from those stable bytes. Re-running the script from a clean checkout rewrites
-the same fixture bytes.
+from those stable bytes.
 
 Future negative and edge fixtures should extend the declarative FIXTURES table
 instead of hand-editing committed artifacts.
