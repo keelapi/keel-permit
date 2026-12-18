@@ -8,6 +8,24 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ### Added
 
+- Add `permit-decision-context-v2`
+  (`schemas/permit-decision-context-v2.schema.json`), the signed
+  `decision_context` block every Permit carries, online and offline. It is
+  strict and versioned (`context_version`
+  `keel.permit_decision_context.v2`), separately from the Permit binding and
+  any offline file. An offline decision is an `offline_observation` record
+  evaluated by a named site enforcer under a Keel-signed lease named by
+  digest; it never authorizes anything online. Environment fields say whether
+  the issuer or the site reported them and allow `unknown`. Decision time is
+  exact online and site-reported bounds or `unknown` offline, with
+  `recorded_at` separate. `last_contact` is optional, carries its clock
+  source and may be `unknown`. There is no `link_down_since`, since nothing
+  can establish it. Software identity is labelled self-reported. Approval
+  provenance from v1 is preserved; review offline is refused offline.
+  `permit-decision-context-v1` is unchanged, and the artifact manifest now
+  pins it. Golden vectors: `test-vectors/decision_context/v2/corpus.json`,
+  run by `tools/check_permit_to_x_artifacts.py`, including a legacy record
+  with no context block.
 - Add Generate Text v2 (`keel.action.generate_text.v2`), an AI
   Permit-to-Generate Text (AI-PTGT) that needs no certified adapter
   (`spec/generate-text-exact-contract-v2.md`). A model call's body is not

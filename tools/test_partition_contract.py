@@ -5,7 +5,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_partition_artifact_locations():
-    for path in ("claim_registry/v10.json", "schemas/permit-decision-context-v1.schema.json"):
+    for path in ("claim_registry/v10.json", "schemas/permit-decision-context-v1.schema.json",
+                 "schemas/permit-decision-context-v2.schema.json"):
         assert json.loads((ROOT / path).read_text())["$id"].endswith("/" + path)
     assert "project_id" in (ROOT / "spec/permit-chain-v2.md").read_text().split("## 5.")[1].split("## 6.")[0]
 
