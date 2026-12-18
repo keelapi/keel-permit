@@ -2,6 +2,7 @@
 """Fail when canonical Permit presentation identities collide."""
 
 import copy
+import string
 
 import build_presentation_registry_v26 as v26_builder
 import build_presentation_registry_v29 as v29_builder
@@ -338,7 +339,13 @@ def check_v29() -> None:
         doc.pop("version")
     assert before == after, "v29 changed more than the decision mode wording"
     wording = registry["human_artifact_contract"]["decision_mode_presentation"]
-    assert wording["decision_provenance"] == {"online": "Attested by Keel", "offline": "Signed by site enforcer"}
+    assert wording["decision_provenance"] == {
+        "online": "Attested by Keel",
+        "offline": "Signed by site enforcer {enforcer_id}",
+    }
+    for mode, template in wording["decision_provenance"].items():
+        fields = [name for _, name, _, _ in string.Formatter().parse(template) if name is not None]
+        assert fields == wording["decision_provenance_placeholders"][mode], f"{mode} provenance placeholders"
     assert wording["line_order"] == ["Decision", "Mode", "Context"]
 
 

@@ -17,7 +17,8 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
   - A `Mode` line (`Online` or `Offline`) sits under the Decision line, and
     the decision-context `Context` line sits under it.
   - Online Decision lines end "Attested by Keel"; offline ones end "Signed
-    by site enforcer".
+    by site enforcer {enforcer_id}", a template that names the enforcer
+    (for example "Signed by site enforcer ops-site-1").
   - Unknown revocation reads "current status unknown".
   - Legacy v1–v9 bindings show "Online binding verified. Decision context
     was not recorded."

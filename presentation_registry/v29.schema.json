@@ -245,6 +245,7 @@
             "line_order",
             "mode_labels",
             "decision_provenance",
+            "decision_provenance_placeholders",
             "revocation_unknown",
             "context_statements",
             "legacy_binding_versions",
@@ -290,7 +291,25 @@
                   "const": "Attested by Keel"
                 },
                 "offline": {
-                  "const": "Signed by site enforcer"
+                  "const": "Signed by site enforcer {enforcer_id}"
+                }
+              }
+            },
+            "decision_provenance_placeholders": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "online",
+                "offline"
+              ],
+              "properties": {
+                "online": {
+                  "const": []
+                },
+                "offline": {
+                  "const": [
+                    "enforcer_id"
+                  ]
                 }
               }
             },

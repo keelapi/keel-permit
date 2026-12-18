@@ -109,7 +109,13 @@
       },
       "decision_provenance": {
         "online": "Attested by Keel",
-        "offline": "Signed by site enforcer"
+        "offline": "Signed by site enforcer {enforcer_id}"
+      },
+      "decision_provenance_placeholders": {
+        "online": [],
+        "offline": [
+          "enforcer_id"
+        ]
       },
       "revocation_unknown": "current status unknown",
       "context_statements": {

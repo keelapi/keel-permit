@@ -1775,12 +1775,12 @@
     {
       "id": "keel.permit.presentation_registry.v29",
       "path": "presentation_registry/v29.json",
-      "sha256": "a96e225c87468391b746f94160df68f9586d26f50f8a8268b4504a73fdf4b275"
+      "sha256": "e807ab5df6888f818767dcd113920b08fc8230af6d23303cbc9c377db79533a8"
     },
     {
       "id": "keel.permit.presentation_registry.v29.schema",
       "path": "presentation_registry/v29.schema.json",
-      "sha256": "5e572ec8d7c709af76928f404fd4e696dc315cb0607ee819cd18d5f3128f28b3"
+      "sha256": "f52a66202ad291655af80884ba5293b8e013f15e8361b59013f49a7663877b69"
     },
     {
       "id": "keel.permit.generate_text_exact_facts.v2.schema",

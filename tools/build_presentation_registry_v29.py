@@ -5,7 +5,8 @@ v29 = v28 with every profile and fallback byte-for-byte, plus the decision
 mode wording for online and offline Permits in
 ``human_artifact_contract.decision_mode_presentation``. The verdict words are
 the same in both modes; the Mode line under the Decision line and the
-Decision line's provenance say who decided. Offline observations carry
+Decision line's provenance say who decided; offline it names the enforcer
+("Signed by site enforcer {enforcer_id}"). Offline observations carry
 Boundary lines: they authorize nothing online, execution is unchecked, and
 continuity, rate history and accounting need the journal export. The schema
 v29 also pins the selector registry v26 that v28's data already names.
@@ -23,7 +24,8 @@ DECISION_MODE_PRESENTATION = {
     "verdict_wording": "same_for_online_and_offline",
     "line_order": ["Decision", "Mode", "Context"],
     "mode_labels": {"online": "Online", "offline": "Offline"},
-    "decision_provenance": {"online": "Attested by Keel", "offline": "Signed by site enforcer"},
+    "decision_provenance": {"online": "Attested by Keel", "offline": "Signed by site enforcer {enforcer_id}"},
+    "decision_provenance_placeholders": {"online": [], "offline": ["enforcer_id"]},
     "revocation_unknown": "current status unknown",
     "context_statements": {
         "legacy_binding_not_recorded": "Online binding verified. Decision context was not recorded.",
