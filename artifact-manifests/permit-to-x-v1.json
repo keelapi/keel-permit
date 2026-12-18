@@ -1773,6 +1773,16 @@
       "sha256": "864e2c0cdccd5114770cd800ee2729d7cd8a6baa0b88413c6eef43e6b5171833"
     },
     {
+      "id": "keel.permit.presentation_registry.v29",
+      "path": "presentation_registry/v29.json",
+      "sha256": "a96e225c87468391b746f94160df68f9586d26f50f8a8268b4504a73fdf4b275"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v29.schema",
+      "path": "presentation_registry/v29.schema.json",
+      "sha256": "5e572ec8d7c709af76928f404fd4e696dc315cb0607ee819cd18d5f3128f28b3"
+    },
+    {
       "id": "keel.permit.generate_text_exact_facts.v2.schema",
       "path": "schemas/generate-text-exact-facts-v2.schema.json",
       "sha256": "e3b323b15561a7bc35431705a6651ccbca9c9f4bc7fa8fba02f735265be478e7"

@@ -8,6 +8,24 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ### Added
 
+- Add presentation registry v29 (`presentation_registry/v29.json`), built
+  by `tools/build_presentation_registry_v29.py`. Every v28 profile and
+  fallback is unchanged. The one addition is
+  `human_artifact_contract.decision_mode_presentation`, the wording for
+  online and offline Permits:
+  - The verdict words are the same in both modes.
+  - A `Mode` line (`Online` or `Offline`) sits under the Decision line, and
+    the decision-context `Context` line sits under it.
+  - Online Decision lines end "Attested by Keel"; offline ones end "Signed
+    by site enforcer".
+  - Unknown revocation reads "current status unknown".
+  - Legacy v1–v9 bindings show "Online binding verified. Decision context
+    was not recorded."
+  - Offline observations carry Boundary lines. They authorize nothing
+    online, execution is unchecked, and continuity, rate history and
+    accounting require the journal export.
+  The v29 schema pins selector registry v26, which the registry names; the
+  v27 and v28 schemas still pin v23 and are left unchanged.
 - Add `permit-decision-context-v2`
   (`schemas/permit-decision-context-v2.schema.json`), the signed
   `decision_context` block every Permit carries, online and offline. It is

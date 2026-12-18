@@ -4,6 +4,8 @@
 import copy
 
 import build_presentation_registry_v26 as v26_builder
+import build_presentation_registry_v29 as v29_builder
+import jsonschema
 from build_presentation_acronym_registry import (
     V23,
     V24,
@@ -310,6 +312,36 @@ def check_v28() -> None:
     validate_identity_collisions(reachable)
 
 
+def check_v29() -> None:
+    """v29 = v28 + the online/offline decision mode wording.
+
+    Every v28 profile and fallback is unchanged, the selector stays v26, and
+    the only contract change is ``decision_mode_presentation``. v29 validates
+    against its own schema, and both files match the builder.
+    """
+
+    registry = load("presentation_registry/v29.json")
+    schema = load("presentation_registry/v29.schema.json")
+    v28 = load("presentation_registry/v28.json")
+    assert registry == v29_builder.build_registry(), "v29 registry drifted from its builder"
+    assert schema == v29_builder.build_schema(), "v29 schema drifted from its builder"
+    jsonschema.Draft202012Validator.check_schema(schema)
+    jsonschema.Draft202012Validator(schema).validate(registry)
+    assert registry["profiles"] == v28["profiles"], "v29 rewrote a v28 profile"
+    assert registry["fallback_profiles"] == v28["fallback_profiles"], "v29 rewrote a v28 fallback"
+    assert registry["semantic_registry_version"] == "keel.semantic_selector_registry.v26"
+    before = copy.deepcopy(v28)
+    after = copy.deepcopy(registry)
+    del after["human_artifact_contract"]["decision_mode_presentation"]
+    for doc in (before, after):
+        doc.pop("$schema")
+        doc.pop("version")
+    assert before == after, "v29 changed more than the decision mode wording"
+    wording = registry["human_artifact_contract"]["decision_mode_presentation"]
+    assert wording["decision_provenance"] == {"online": "Attested by Keel", "offline": "Signed by site enforcer"}
+    assert wording["line_order"] == ["Decision", "Mode", "Context"]
+
+
 def main() -> None:
     check_v22()
     check_v23()
@@ -318,6 +350,7 @@ def main() -> None:
     check_v26()
     check_v27()
     check_v28()
+    check_v29()
     check_alias_rule_on_v22()
 
 
