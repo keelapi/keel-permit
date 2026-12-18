@@ -6,6 +6,10 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ## Unreleased
 
+- No unreleased changes.
+
+## [1.26.0] — 2026-12-18
+
 ### Added
 
 - Add presentation registry v29 (`presentation_registry/v29.json`), built
