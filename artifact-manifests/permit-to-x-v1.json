@@ -383,6 +383,21 @@
       "sha256": "bb0d0f473901159c5da2ca55a86e00fc2f795bb76ab979d9898d12281aac502a"
     },
     {
+      "id": "keel.permit.decision_context.v1.schema",
+      "path": "schemas/permit-decision-context-v1.schema.json",
+      "sha256": "a860ce1a88ef3749b7de228ef7e3a880c4019a1373d02dcdcf82149686de6fdf"
+    },
+    {
+      "id": "keel.permit.decision_context.v2.schema",
+      "path": "schemas/permit-decision-context-v2.schema.json",
+      "sha256": "20ad36a40137be92431ebb7dabee8b53e3294383b830827869236a9448a21808"
+    },
+    {
+      "id": "keel.permit.decision_context_vectors.v2",
+      "path": "test-vectors/decision_context/v2/corpus.json",
+      "sha256": "5f2086c06b8e980a1012e4e510f77ecd53f55b81a4d5e70b640d964afbe66c61"
+    },
+    {
       "id": "keel.runtime_enforcement_proof.v2.schema",
       "path": "schemas/runtime-enforcement-proof-v2.schema.json",
       "sha256": "52851a0823e54404e7f6fcce42e67ced4878266d87f3a245026e5802bb21007d"
@@ -1756,6 +1771,16 @@
       "id": "keel.permit.presentation_registry.v28.schema",
       "path": "presentation_registry/v28.schema.json",
       "sha256": "864e2c0cdccd5114770cd800ee2729d7cd8a6baa0b88413c6eef43e6b5171833"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v29",
+      "path": "presentation_registry/v29.json",
+      "sha256": "e807ab5df6888f818767dcd113920b08fc8230af6d23303cbc9c377db79533a8"
+    },
+    {
+      "id": "keel.permit.presentation_registry.v29.schema",
+      "path": "presentation_registry/v29.schema.json",
+      "sha256": "f52a66202ad291655af80884ba5293b8e013f15e8361b59013f49a7663877b69"
     },
     {
       "id": "keel.permit.generate_text_exact_facts.v2.schema",

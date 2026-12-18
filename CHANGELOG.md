@@ -6,8 +6,49 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ## Unreleased
 
+- No unreleased changes.
+
+## [1.26.0] — 2026-12-18
+
 ### Added
 
+- Add presentation registry v29 (`presentation_registry/v29.json`), built
+  by `tools/build_presentation_registry_v29.py`. Every v28 profile and
+  fallback is unchanged. The one addition is
+  `human_artifact_contract.decision_mode_presentation`, the wording for
+  online and offline Permits:
+  - The verdict words are the same in both modes.
+  - A `Mode` line (`Online` or `Offline`) sits under the Decision line, and
+    the decision-context `Context` line sits under it.
+  - Online Decision lines end "Attested by Keel"; offline ones end "Signed
+    by site enforcer {enforcer_id}", a template that names the enforcer
+    (for example "Signed by site enforcer ops-site-1").
+  - Unknown revocation reads "current status unknown".
+  - Legacy v1–v9 bindings show "Online binding verified. Decision context
+    was not recorded."
+  - Offline observations carry Boundary lines. They authorize nothing
+    online, execution is unchecked, and continuity, rate history and
+    accounting require the journal export.
+  The v29 schema pins selector registry v26, which the registry names; the
+  v27 and v28 schemas still pin v23 and are left unchanged.
+- Add `permit-decision-context-v2`
+  (`schemas/permit-decision-context-v2.schema.json`), the signed
+  `decision_context` block every Permit carries, online and offline. It is
+  strict and versioned (`context_version`
+  `keel.permit_decision_context.v2`), separately from the Permit binding and
+  any offline file. An offline decision is an `offline_observation` record
+  evaluated by a named site enforcer under a Keel-signed lease named by
+  digest; it never authorizes anything online. Environment fields say whether
+  the issuer or the site reported them and allow `unknown`. Decision time is
+  exact online and site-reported bounds or `unknown` offline, with
+  `recorded_at` separate. `last_contact` is optional, carries its clock
+  source and may be `unknown`. There is no `link_down_since`, since nothing
+  can establish it. Software identity is labelled self-reported. Approval
+  provenance from v1 is preserved; review offline is refused offline.
+  `permit-decision-context-v1` is unchanged, and the artifact manifest now
+  pins it. Golden vectors: `test-vectors/decision_context/v2/corpus.json`,
+  run by `tools/check_permit_to_x_artifacts.py`, including a legacy record
+  with no context block.
 - Add Generate Text v2 (`keel.action.generate_text.v2`), an AI
   Permit-to-Generate Text (AI-PTGT) that needs no certified adapter
   (`spec/generate-text-exact-contract-v2.md`). A model call's body is not

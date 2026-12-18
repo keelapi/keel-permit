@@ -6368,6 +6368,67 @@ def validate_enforcement_state_vectors() -> None:
         )
 
 
+def validate_decision_context_vectors() -> None:
+    """Execute every decision-context v2 golden vector.
+
+    Valid and invalid vectors run against the named schema. A not_recorded
+    vector is a record with no context block: its document must be null, and
+    no decision-context schema may accept it.
+    """
+
+    corpus_path = ROOT / "test-vectors" / "decision_context" / "v2" / "corpus.json"
+    if not corpus_path.is_file():
+        raise ContractFailure(f"missing decision-context corpus: {corpus_path}")
+    corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+    vectors = corpus.get("vectors") or []
+    if not vectors:
+        raise ContractFailure("decision-context corpus declares no vectors")
+
+    validators: dict[str, Any] = {}
+    for name in ("permit-decision-context-v1", "permit-decision-context-v2"):
+        schema_path = ROOT / "schemas" / f"{name}.schema.json"
+        if not schema_path.is_file():
+            raise ContractFailure(f"missing decision-context schema: {schema_path}")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator.check_schema(schema)
+        validators[name] = jsonschema.Draft202012Validator(
+            schema, format_checker=jsonschema.FormatChecker()
+        )
+
+    seen_ids: set[str] = set()
+    counts = {"valid": 0, "invalid": 0, "not_recorded": 0}
+    for vector in vectors:
+        vector_id = str(vector.get("id") or "")
+        if not vector_id or vector_id in seen_ids:
+            raise ContractFailure(f"decision-context vector id missing or duplicated: {vector_id!r}")
+        seen_ids.add(vector_id)
+        expected = str(vector.get("expected") or "")
+        if expected not in counts:
+            raise ContractFailure(f"{vector_id}: expected must be valid, invalid or not_recorded")
+        counts[expected] += 1
+        document = vector.get("document")
+        if expected == "not_recorded":
+            if document is not None or vector.get("schema") is not None:
+                raise ContractFailure(f"{vector_id}: a not_recorded vector carries no document or schema")
+            if any(v.is_valid(document) for v in validators.values()):
+                raise ContractFailure(f"{vector_id}: a missing context must not validate")
+            continue
+        schema_name = str(vector.get("schema") or "")
+        if schema_name not in validators:
+            raise ContractFailure(f"{vector_id}: unknown schema {schema_name!r}")
+        is_valid = validators[schema_name].is_valid(document)
+        if is_valid != (expected == "valid"):
+            raise ContractFailure(
+                f"{vector_id}: expected {expected}, schema said "
+                f"{'valid' if is_valid else 'invalid'}"
+            )
+
+    if not all(counts.values()):
+        raise ContractFailure(
+            "decision-context corpus must carry valid, invalid and not_recorded vectors"
+        )
+
+
 def _enforcement_proof_fixture(version: str) -> dict[str, Any]:
     """Minimal runtime enforcement proof for pack compatibility checks."""
 
@@ -6566,6 +6627,7 @@ def main() -> int:
         validate_artifact_manifest()
         validate_spec_document_pins()
         validate_enforcement_state_vectors()
+        validate_decision_context_vectors()
         validate_action_mapping_chain_vectors()
         validate_action_mapping_promotion_vectors()
         validate_pack_v3_compatibility(registry, exact_pack)
