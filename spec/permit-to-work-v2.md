@@ -121,6 +121,12 @@ provider-body binding before committing dispatch ownership. Revoking one
 delegate blocks that delegate's undispatched children without revoking an
 unrelated delegate; root revocation blocks every lane.
 
+The signed pre-effect record for these checks is defined by
+[`work-dispatch-boundary-v2.schema.json`](../schemas/work-dispatch-boundary-v2.schema.json)
+and its verification recipe
+[`execution_authorized_at_boundary_v2.json`](../semantics/work/execution_authorized_at_boundary_v2.json).
+They are contract definitions, not claims of released support.
+
 ## 5. Exact human review
 
 A review freezes the exact request digest, request-review hash, root, lane,
@@ -204,3 +210,39 @@ on re-evaluation.
 The semantic title `AI Permit-to-Work` describes the bounded root. Verified
 child titles describe only the exact authorization each supported semantic
 profile earns. Neither title proves real-world execution or outcome.
+
+## 9. What the authority cross-checks can establish
+
+[`work-action-authority-v2.json`](../comparator_registry/work-action-authority-v2.json)
+lists ten `cross_checks`. They do not all describe the same kind of
+obligation. This section classifies each, in registry order:
+
+- a **structural check** compares signed fields, or a recomputed hash with a
+  signed value;
+- **evidence reconstruction within the declared scope** recomputes a property
+  from a signed pack, bounded by the scope that pack declares; and
+- a **runtime obligation** is a duty of the issuing or dispatching runtime
+  before an effect. A record can report what the runtime checked; it does not
+  by itself prove that the runtime performed the check, or that an unrecorded
+  path did not exist.
+
+A passing structural check never stands in for a runtime obligation.
+
+| # | `cross_checks` entry | Categories | Evidence a verifier can evaluate |
+|---|---|---|---|
+| 1 | signed and relational `root_permit_id` and `authority_id` must match | structural | [child containment](../semantics/work/child_containment_v2.json), [authority manifest](../semantics/work/authority_manifest_v2.json) |
+| 2 | signed `work_binding_v2.authority_canonical_hash` must match the resolved authority | structural | [authority manifest](../semantics/work/authority_manifest_v2.json), [child containment](../semantics/work/child_containment_v2.json) |
+| 3 | signed `work_binding_v2.value_request` must bind the exact declared amount for `declared_bounded` lanes and must carry no caller-declared amount for `none` or `provider_verified` lanes | structural | [`work-binding-v2.schema.json`](../schemas/work-binding-v2.schema.json), [child containment](../semantics/work/child_containment_v2.json) |
+| 4 | signed `exercised_by` must match the authenticated live principal and the root delegation | structural + runtime obligation | signed principal, delegation and credential digest: [child containment](../semantics/work/child_containment_v2.json). Authenticating the live principal is a runtime obligation; see [§4](#4-multi-principal-delegation). |
+| 5 | a `value_binding='none'` lane must never reserve or consume root customer monetary value | evidence reconstruction + runtime obligation | zero root value events for a non-monetary lane within the declared scope: [value conservation](../semantics/work/value_conservation_v2.json). Not reserving or consuming it is also a runtime obligation. |
+| 6 | a `value_binding='provider_verified'` lane must not consume caller-asserted value and is unverifiable without supported trusted provider facts | structural + evidence reconstruction + runtime obligation | no caller-declared amount: [`work-binding-v2.schema.json`](../schemas/work-binding-v2.schema.json). A supported signed fact bound to the exact request and provider body: [provider value fact](../semantics/work/provider_value_fact_v2.json) and [value conservation](../semantics/work/value_conservation_v2.json). Without one, the verdict is `unverifiable_scope`, even when the caller-declared amount is correctly absent. |
+| 7 | all monetary lanes under a finite root pool must use the root currency because this contract defines no exchange-rate authority | structural + evidence reconstruction | [authority manifest](../semantics/work/authority_manifest_v2.json) and [value conservation](../semantics/work/value_conservation_v2.json) |
+| 8 | customer monetary value and AI/model compute spend must remain separate ledgers | runtime obligation | not fully establishable from recorded evidence today. Work value events are `customer_economic_value` events; the pack declares no compute ledger or cross-ledger booking to reconstruct ([value conservation](../semantics/work/value_conservation_v2.json)). |
+| 9 | use and customer-value reservation must succeed atomically before an executable allow child is published | runtime obligation | not fully establishable from recorded evidence today. Atomicity is a property of the committing transaction, not of one snapshot or of a reconstructed event chain. |
+| 10 | final dispatch must recheck root, authority, child, delegation, principal, credential, approval, policy, reservation, revocation, expiry, and exact provider-body binding | evidence reconstruction + runtime obligation | a signed pre-effect [`work-dispatch-boundary-v2`](../schemas/work-dispatch-boundary-v2.schema.json) record and its [verification recipe](../semantics/work/execution_authorized_at_boundary_v2.json). The record reports the boundary `liveness` and Policy snapshot; it does not establish that no unrecorded path reached the provider. |
+
+Entries 8 and 9 cannot be fully established from the evidence defined by
+`work-chain.v2`. Neither a snapshot nor a reconstructed event chain establishes
+actual ledger separation or transaction atomicity. Where an entry spans
+categories, the runtime obligation remains even when the signed evidence
+satisfies its structural or reconstruction part.
