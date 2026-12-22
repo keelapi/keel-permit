@@ -76,22 +76,38 @@ tools it lists:
 ```json
 "tools": [
   {"connector": "bayline", "tool": "sim.inspect",
+   "contract": {"destination_sha256": "<64 hex>", "schema_sha256": "<64 hex>",
+                "financial": "none"},
    "limits": [{"argument": "panel", "values": ["east"]},
-              {"argument": "dry_run", "values": [true]}]}
+              {"argument": "sample", "minimum": 1, "maximum": 100}]}
 ]
 ```
 
-- Each entry has `connector` and `tool`, and may have `limits`. A connector
-  and tool pair appears once. A list has 1 to 64 entries. `limits` names 1 to
-  16 arguments, each once, with 1 to 64 distinct values each. An entry or limit
-  with any other field is malformed.
+- Each entry has `connector` and `tool`, and may have `contract` and `limits`.
+  A connector and tool pair appears once. A list has 1 to 64 entries. `limits`
+  names 1 to 16 arguments, each once. A limit has either `values`, 1 to 64
+  distinct values, or both `minimum` and `maximum`, safe integers that bound a
+  closed range of integers, with `minimum` not above `maximum`. An entry,
+  contract or limit with any other field is malformed.
+- `contract` ties the entry to one tool. `destination_sha256` is the lowercase
+  hexadecimal SHA-256 of the server's address in the normal form
+  `scheme://host:port/path`: lowercase scheme and host, the port always
+  written, `/` for an empty path, and no user information, query or fragment.
+  `schema_sha256` is that of the RFC 8785 bytes of the tool's input schema.
+  `financial` is `none`, the only value defined: a call costs nothing and moves
+  no money. A boundary MUST compare all three with its own record of the tool,
+  and MUST refuse the call when one differs or it cannot establish one.
+- An issuer SHOULD require `contract` for every tool that moves no money. It
+  MUST NOT sign an entry without one while two servers offer that tool under
+  the same connector, and it MUST NOT sign `none` for a tool that may move
+  money.
 - Connector, tool and argument names are 1 to 256 printable ASCII characters
   with no spaces, so a person reviewing the grant sees exactly what is signed.
   Two arguments of one tool MUST NOT have names that differ only by case.
 - A value is text of 1 to 256 characters, a Boolean or a safe integer. Comparison is exact and typed: no case folding, trimming or
   aliases, and `true` is not `1`.
 - A limited argument MUST be present in the call, at the top level of its
-  arguments, with a listed value. An argument the entry does not name is not
+  arguments, with a listed value or an integer in the range. An argument the entry does not name is not
   limited. The issuer of a grant is responsible for naming every argument that
   selects the target.
 - A call to a tool with limited arguments MUST be refused when it carries an
@@ -104,12 +120,14 @@ tools it lists:
   "no limit".
 - `connector` is the identity the enforcing boundary registered or pinned for
   the tool's server, never one the caller states. It can name a kind of server
-  rather than one server: two servers registered under one identity are not
-  told apart here. A boundary that cannot
-  establish the tool, or an argument the grant limits, MUST refuse the call.
+  rather than one server. For an entry without `contract`, a boundary MUST
+  refuse the call while two servers offer the tool under that connector. A
+  boundary that cannot establish the tool, or an argument the grant limits,
+  MUST refuse the call.
 - A child of a grant with `tools` MUST carry `tools`. Each of its entries MUST
-  match a parent entry, and each argument the parent limits MUST be limited to
-  the same values or fewer. A child may add limits.
+  match a parent entry, MUST carry the same `contract` when the parent entry
+  has one, and MUST limit each argument the parent limits to the same values or
+  fewer. A child may add a contract or limits.
 - An agent may hold several live grants. While one that carries `tools` is
   live, the issuing boundary MUST use it before one that does not, and it MUST
   refuse an agent that has no live grant.

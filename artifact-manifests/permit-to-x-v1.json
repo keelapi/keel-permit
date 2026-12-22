@@ -1805,7 +1805,7 @@
     {
       "id": "keel.permit.fact_profile_registry.v24",
       "path": "fact_profiles/v24.json",
-      "sha256": "335024d8436e54d39f80ef69910808702cee3ce0c4f608af7e959c3df7528438"
+      "sha256": "8af2e271fae34eb96c9c853568a8be338a01fe710582681ef2fefc81771817f9"
     },
     {
       "id": "keel.permit.fact_profile_registry.v24.schema",
@@ -1815,12 +1815,12 @@
     {
       "id": "keel.permit.delegate_exact_facts.v2.schema",
       "path": "schemas/delegate-exact-facts-v2.schema.json",
-      "sha256": "b13229192159d5cdabae8885156f79d328389d4db0a0b4e30215f53984325ca1"
+      "sha256": "f286fc16688bc9caf05f03f500ee1de05e95fd4a0c47097930f3e8c67bcf42b3"
     },
     {
       "id": "keel.permit.delegate_exact_facts.v2.test_vectors",
       "path": "fact_profiles/test-vectors/delegate-v2.json",
-      "sha256": "69d961840a7c0385ac61d40ca93ff312d76edd256429d899bd7a314e332eb110"
+      "sha256": "56598b4b78563533a8c9ff1206a032d04e71a2adf09081d27636d214383cd7af"
     }
   ]
 }

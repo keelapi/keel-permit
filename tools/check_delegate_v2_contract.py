@@ -32,7 +32,7 @@ def _validate_semantic_registry():
     after = load("semantic_registry/v27.json")
     jsonschema.Draft202012Validator(load("semantic_registry/v27.schema.json")).validate(after)
     require(len(before["entries"]) == len(after["entries"]), "selector v27 adds or drops a selector")
-    changed = [(old, new) for old, new in zip(before["entries"], after["entries"]) if old != new]
+    changed = [(old, new) for old, new in zip(before["entries"], after["entries"], strict=True) if old != new]
     require(len(changed) == 1, "selector v27 must change only the delegate selector")
     ((old, new),) = changed
     require(old["semantic_id"] == SEMANTIC and old["fact_profile_id"] == V1_PROFILE, "wrong selector changed")

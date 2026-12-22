@@ -146,6 +146,8 @@ def build_vectors() -> str:
     def limit(argument, values):
         return {"argument": argument, "values": values}
 
+    contract = {"destination_sha256": "c" * 64, "schema_sha256": "d" * 64, "financial": "none"}
+    sample = {"argument": "sample", "minimum": 1, "maximum": 100}
     valid = {
         "tools": {**limited, "delegated_tools": [inspect]},
         "tools_with_argument_values": {
@@ -154,6 +156,8 @@ def build_vectors() -> str:
                 {**inspect, "limits": [limit("panel", ["east", "west"]), limit("level", [1]), limit("dry_run", [True])]}
             ],
         },
+        "tools_with_a_contract_and_a_range": {
+            **limited, "delegated_tools": [{**inspect, "contract": contract, "limits": [sample]}]},
         "money_and_calls": {**base, **money, "allocated_calls": 2},
         "calls_only": {**base, **money, "allocated_usd_micros": 0, "allocated_calls": 2},
         "money_without_call_limit": {**base, **money},
@@ -180,6 +184,14 @@ def build_vectors() -> str:
             **limited, "delegated_tools": [{**inspect, "limits": [limit("panel", [])]}]},
         "tool_argument_null_value": {
             **limited, "delegated_tools": [{**inspect, "limits": [limit("panel", [None])]}]},
+        "tool_range_without_maximum": {
+            **limited, "delegated_tools": [{**inspect, "limits": [{"argument": "sample", "minimum": 1}]}]},
+        "tool_range_and_values": {
+            **limited, "delegated_tools": [{**inspect, "limits": [{**sample, "values": [1]}]}]},
+        "tool_contract_with_an_address": {
+            **limited, "delegated_tools": [{**inspect, "contract": {**contract, "destination_sha256": "https://a.test"}}]},
+        "tool_contract_with_unknown_cost": {
+            **limited, "delegated_tools": [{**inspect, "contract": {**contract, "financial": "unknown"}}]},
         "tool_with_unknown_field": {**limited, "delegated_tools": [{**inspect, "max_calls": 1}]},
         "budget_presence_not_stated": {**without, **money},
         "budget_stated_but_missing": base,

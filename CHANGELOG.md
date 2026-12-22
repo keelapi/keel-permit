@@ -17,7 +17,11 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 - Define the optional `tools` constraint in Permit Chain v2 §2.2: a grant can
   list the tools it allows and the values their arguments may take. Matching is
   exact, a child can only narrow the list, and an empty or malformed list
-  permits nothing.
+  permits nothing. An entry can name its tool's server and input schema by
+  digest and state that a call costs nothing (`contract`), and an argument can
+  be limited to a closed range of integers. A connector name alone does not say
+  which server is meant, so an entry without a contract is refused while two
+  servers offer the tool.
 
 - Add delegate exact facts v2 (`keel.facts.delegate_exact.v2`), built by
   `tools/build_delegate_v2_registries.py`: fact profiles v24 (every v23
