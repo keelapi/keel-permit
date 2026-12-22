@@ -85,22 +85,34 @@ tools it lists:
   and tool pair appears once. A list has 1 to 64 entries. `limits` names 1 to
   16 arguments, each once, with 1 to 64 distinct values each. An entry or limit
   with any other field is malformed.
-- A value is text, a Boolean or a safe integer. Names and text have 1 to 256
-  characters. Comparison is exact and typed: no case folding, trimming or
+- Connector, tool and argument names are 1 to 256 printable ASCII characters
+  with no spaces, so a person reviewing the grant sees exactly what is signed.
+  Two arguments of one tool MUST NOT have names that differ only by case.
+- A value is text of 1 to 256 characters, a Boolean or a safe integer. Comparison is exact and typed: no case folding, trimming or
   aliases, and `true` is not `1`.
 - A limited argument MUST be present in the call, at the top level of its
   arguments, with a listed value. An argument the entry does not name is not
   limited. The issuer of a grant is responsible for naming every argument that
   selects the target.
+- A call to a tool with limited arguments MUST be refused when it carries an
+  argument whose name differs from a limited one only by case (Unicode simple
+  case folding), because some tools read both as one argument. Where the tool
+  receives the caller's own JSON, a call that repeats a key at any depth MUST
+  be refused for the same reason.
 - Absent means the grant does not limit tools. An empty or malformed value
   permits nothing: an issuer MUST refuse it and a reader MUST NOT read it as
   "no limit".
 - `connector` is the identity the enforcing boundary registered or pinned for
-  the tool's server, never one the caller states. A boundary that cannot
+  the tool's server, never one the caller states. It can name a kind of server
+  rather than one server: two servers registered under one identity are not
+  told apart here. A boundary that cannot
   establish the tool, or an argument the grant limits, MUST refuse the call.
 - A child of a grant with `tools` MUST carry `tools`. Each of its entries MUST
   match a parent entry, and each argument the parent limits MUST be limited to
   the same values or fewer. A child may add limits.
+- An agent may hold several live grants. While one that carries `tools` is
+  live, the issuing boundary MUST use it before one that does not, and it MUST
+  refuse an agent that has no live grant.
 - Every grant in the chain applies. Beside the listed tools, such a grant
   allows only model calls and agent or authority management, and only when its
   `action_verbs` name them.

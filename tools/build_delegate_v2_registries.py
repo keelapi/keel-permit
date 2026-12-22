@@ -173,6 +173,8 @@ def build_vectors() -> str:
         "tool_limits_stated_but_missing": limited,
         "tool_limits_denied_but_present": {**base, **money, "delegated_tools": [inspect]},
         "tool_limits_empty": {**limited, "delegated_tools": []},
+        "tool_name_with_a_space": {**limited, "delegated_tools": [{**inspect, "tool": "sim.inspect "}]},
+        "tool_name_not_ascii": {**limited, "delegated_tools": [{**inspect, "tool": "sim.\u0456nspect"}]},
         "tool_without_connector": {**limited, "delegated_tools": [{"tool": "sim.inspect"}]},
         "tool_argument_without_values": {
             **limited, "delegated_tools": [{**inspect, "limits": [limit("panel", [])]}]},
