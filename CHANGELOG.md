@@ -6,7 +6,13 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ## Unreleased
 
-- No unreleased changes.
+### Added
+
+- Define the calls-only budget partition in Permit Chain v2 §2.1: explicit
+  integer 0 money with at least one call means no money at all, never
+  unlimited, and absent or null money is never read as 0. One call unit is
+  one authorized call, not one physical effect. No schema, registry or wire
+  format changes.
 
 ## [1.26.0] — 2026-12-18
 

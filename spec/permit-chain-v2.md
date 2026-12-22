@@ -26,7 +26,7 @@ It does not change the Permit wire version or define multi-party signatures.
 
 | Limit | Rule at the issuing boundary | Offline v2 replay |
 |---|---|---|
-| Money | Allocate positive integer millionths of a US dollar within the child envelope and the immediate parent's available balance. | Track `usd_micros`. |
+| Money | Allocate positive integer millionths of a US dollar, or an explicit 0 as defined in §2.1, within the child envelope and the immediate parent's available balance. | Track `usd_micros`. |
 | Calls | A finite parent call cap requires a positive child call allocation within its remaining calls. A missing cap is not zero. | Track `calls` for finite paired budgets. |
 | Helper count | When set, `max_children` bounds direct grants per project and parent edge. Count existing grants, including inactive ones, before adding one. | Track optional `helpers` in the same root, movement and remainder objects. Each recorded allocation consumes one parent slot. |
 | Scopes, tools, data classes, domains and hours | Preserve the existing `action_verbs`, `action_classes`, `resources`, `data_classes` and `constraints` comparisons. Tool authority remains represented by the applicable verb and resource scope. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
@@ -37,6 +37,36 @@ stays in the authority-grant path; the ledger records and proves that decision
 rather than adding a second gate. The root must have a call cap for paired
 conservation events. No token balance is introduced. Keep the customer value pool in
 [Permit to Work v2 §3](permit-to-work-v2.md) separate from AI compute spend.
+
+### 2.1 Explicit zero money, and what one call counts
+
+A grant's budget partition has four fields: `budget_envelope_id`,
+`parent_budget_envelope_id`, `allocated_usd_micros` and `allocated_calls`.
+`allocated_usd_micros` equal to the integer 0, with `allocated_calls` an
+integer of at least 1, is a calls-only partition: the holder may make that
+many calls and may spend no money.
+
+- Zero money is a limit of zero. It never means "unlimited" or "not limited
+  here". There is no mode field and no value for unlimited money.
+- Absent, null, Boolean, fractional or string money is not zero. A reader or
+  issuer MUST refuse it and MUST NOT read it as 0.
+- Zero money with calls absent, null or 0 grants nothing and MUST be refused.
+- A child of a calls-only partition MUST also have zero money, and a call
+  allocation within the parent's.
+- A calls-only slice refuses any call whose cost is positive or unknown. A
+  call that costs money needs a separate envelope and allocation, and leaves
+  the calls-only slice unchanged.
+
+One unit of `allocated_calls` is one authorized call: one decision by the
+issuing boundary, or by a site enforcer holding a lease, to allow one request.
+It is not one physical effect, one provider attempt or one item handled. A
+call that is authorized and then fails still counts, and a single call may
+cause many effects or none. A ledger that conserves calls therefore says
+nothing about how many effects occurred.
+
+A reader that predates this definition can require money of at least 1 and
+reject a calls-only partition. That is the safe result. Issue one only to
+readers known to support it.
 
 ## 3. Taking, spending and returning a slice
 
