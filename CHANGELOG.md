@@ -14,13 +14,20 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
   one authorized call, not one physical effect. No schema, registry or wire
   format changes.
 
+- Define the optional `tools` constraint in Permit Chain v2 §2.2: a grant can
+  list the tools it allows and the values their arguments may take. Matching is
+  exact, a child can only narrow the list, and an empty or malformed list
+  permits nothing.
+
 - Add delegate exact facts v2 (`keel.facts.delegate_exact.v2`), built by
   `tools/build_delegate_v2_registries.py`: fact profiles v24 (every v23
   profile unchanged, one added) and selector v27 (v26 with the delegate
   selector naming the v2 profile). v2 states money in USD micros
   (`allocated_usd_micros`) and the call limit (`allocated_calls`), states
   `maximum_uses` only when asked for, and says whether the delegation carries
-  a budget at all (`has_budget_partition`). v1 is unchanged.
+  a budget at all (`has_budget_partition`). It says whether the grant limits
+  tools (`has_tool_limits`) and lists them (`delegated_tools`). v1 is
+  unchanged.
 
 ## [1.26.0] — 2026-12-18
 

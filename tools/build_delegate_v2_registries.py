@@ -5,7 +5,8 @@ Delegate facts v1 put USD micros in ``budget_minor``, state ``maximum_uses`` 1
 when nobody asked for a limit, and never state the call limit. v2 names both
 limits plainly and says whether the delegation carries a budget at all
 (``has_budget_partition``), so a limit nobody asked for is never mistaken for
-one that was lost.
+one that was lost. It does the same for the tools the grant allows
+(``has_tool_limits``, ``delegated_tools``).
 
 The facts schema is written by hand. From it this deterministic builder makes,
 without rewriting historical bytes:
@@ -45,6 +46,8 @@ FACTS_PREVIOUS, FACTS_NEXT = 23, 24
 # (name, value_type, always present, classification). Fields v1 also has keep
 # v1's exact entry.
 _NEW_FIELDS: tuple[tuple[str, str, bool, str], ...] = (
+    ("has_tool_limits", "boolean", True, "operational"),
+    ("delegated_tools", "array", False, "operational"),
     ("has_budget_partition", "boolean", True, "operational"),
     ("allocated_usd_micros", "integer", False, "financial"),
     ("budget_currency", "string", False, "financial"),
@@ -130,13 +133,27 @@ def build_vectors() -> str:
         "delegated_actions": ["mcp.tool.call"],
         "delegated_resources": [],
         "delegated_endpoints": [],
+        "has_tool_limits": False,
         "has_budget_partition": True,
         "maximum_depth": 0,
         "expires_at": "2027-01-01T00:00:00+00:00",
         "request_digest": "sha256:" + "b" * 64,
     }
     money = {"allocated_usd_micros": 1000, "budget_currency": "USD"}
+    inspect = {"connector": "bayline", "tool": "sim.inspect"}
+    limited = {**base, **money, "has_tool_limits": True}
+
+    def limit(argument, values):
+        return {"argument": argument, "values": values}
+
     valid = {
+        "tools": {**limited, "delegated_tools": [inspect]},
+        "tools_with_argument_values": {
+            **limited,
+            "delegated_tools": [
+                {**inspect, "limits": [limit("panel", ["east", "west"]), limit("level", [1]), limit("dry_run", [True])]}
+            ],
+        },
         "money_and_calls": {**base, **money, "allocated_calls": 2},
         "calls_only": {**base, **money, "allocated_usd_micros": 0, "allocated_calls": 2},
         "money_without_call_limit": {**base, **money},
@@ -150,7 +167,18 @@ def build_vectors() -> str:
         },
     }
     without = {key: value for key, value in base.items() if key != "has_budget_partition"}
+    unstated = {key: value for key, value in {**base, **money}.items() if key != "has_tool_limits"}
     invalid = {
+        "tool_limits_not_stated": unstated,
+        "tool_limits_stated_but_missing": limited,
+        "tool_limits_denied_but_present": {**base, **money, "delegated_tools": [inspect]},
+        "tool_limits_empty": {**limited, "delegated_tools": []},
+        "tool_without_connector": {**limited, "delegated_tools": [{"tool": "sim.inspect"}]},
+        "tool_argument_without_values": {
+            **limited, "delegated_tools": [{**inspect, "limits": [limit("panel", [])]}]},
+        "tool_argument_null_value": {
+            **limited, "delegated_tools": [{**inspect, "limits": [limit("panel", [None])]}]},
+        "tool_with_unknown_field": {**limited, "delegated_tools": [{**inspect, "max_calls": 1}]},
         "budget_presence_not_stated": {**without, **money},
         "budget_stated_but_missing": base,
         "budget_denied_but_present": {**base, **money, "has_budget_partition": False},

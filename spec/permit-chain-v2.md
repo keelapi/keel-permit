@@ -29,7 +29,7 @@ It does not change the Permit wire version or define multi-party signatures.
 | Money | Allocate positive integer millionths of a US dollar, or an explicit 0 as defined in §2.1, within the child envelope and the immediate parent's available balance. | Track `usd_micros`. |
 | Calls | A finite parent call cap requires a positive child call allocation within its remaining calls. A missing cap is not zero. | Track `calls` for finite paired budgets. |
 | Helper count | When set, `max_children` bounds direct grants per project and parent edge. Count existing grants, including inactive ones, before adding one. | Track optional `helpers` in the same root, movement and remainder objects. Each recorded allocation consumes one parent slot. |
-| Scopes, tools, data classes, domains and hours | Preserve the existing `action_verbs`, `action_classes`, `resources`, `data_classes` and `constraints` comparisons. Tool authority remains represented by the applicable verb and resource scope. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
+| Scopes, tools, data classes, domains and hours | Preserve the existing `action_verbs`, `action_classes`, `resources`, `data_classes` and `constraints` comparisons. Tool authority is the applicable verb and resource scope, narrowed by the optional `tools` constraint in §2.2. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
 
 The grant path applies allocation enforcement only in the mode above, for a
 child with a parent edge and a budget partition. Spawn-time helper enforcement
@@ -67,6 +67,51 @@ nothing about how many effects occurred.
 A reader that predates this definition can require money of at least 1 and
 reject a calls-only partition. That is the safe result. Issue one only to
 readers known to support it.
+
+### 2.2 Which tools a grant allows
+
+`scope.constraints.tools` is optional. When present, the grant allows only the
+tools it lists:
+
+```json
+"tools": [
+  {"connector": "bayline", "tool": "sim.inspect",
+   "limits": [{"argument": "panel", "values": ["east"]},
+              {"argument": "dry_run", "values": [true]}]}
+]
+```
+
+- Each entry has `connector` and `tool`, and may have `limits`. A connector
+  and tool pair appears once. A list has 1 to 64 entries. `limits` names 1 to
+  16 arguments, each once, with 1 to 64 distinct values each. An entry or limit
+  with any other field is malformed.
+- A value is text, a Boolean or a safe integer. Names and text have 1 to 256
+  characters. Comparison is exact and typed: no case folding, trimming or
+  aliases, and `true` is not `1`.
+- A limited argument MUST be present in the call, at the top level of its
+  arguments, with a listed value. An argument the entry does not name is not
+  limited. The issuer of a grant is responsible for naming every argument that
+  selects the target.
+- Absent means the grant does not limit tools. An empty or malformed value
+  permits nothing: an issuer MUST refuse it and a reader MUST NOT read it as
+  "no limit".
+- `connector` is the identity the enforcing boundary registered or pinned for
+  the tool's server, never one the caller states. A boundary that cannot
+  establish the tool, or an argument the grant limits, MUST refuse the call.
+- A child of a grant with `tools` MUST carry `tools`. Each of its entries MUST
+  match a parent entry, and each argument the parent limits MUST be limited to
+  the same values or fewer. A child may add limits.
+- Every grant in the chain applies. Beside the listed tools, such a grant
+  allows only model calls and agent or authority management, and only when its
+  `action_verbs` name them.
+
+A verifier that checks the chain confirms that no child widened its parent's
+list. It does not confirm which arguments an online call had: the Permit
+carries their hash. A site journal carries each request, so there the
+arguments are checked again.
+
+A reader that predates this definition rejects the constraint as unknown. That
+is the safe result. Issue one only to readers known to support it.
 
 ## 3. Taking, spending and returning a slice
 
