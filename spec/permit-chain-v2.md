@@ -26,10 +26,10 @@ It does not change the Permit wire version or define multi-party signatures.
 
 | Limit | Rule at the issuing boundary | Offline v2 replay |
 |---|---|---|
-| Money | Allocate positive integer millionths of a US dollar within the child envelope and the immediate parent's available balance. | Track `usd_micros`. |
+| Money | Allocate positive integer millionths of a US dollar, or an explicit 0 as defined in §2.1, within the child envelope and the immediate parent's available balance. | Track `usd_micros`. |
 | Calls | A finite parent call cap requires a positive child call allocation within its remaining calls. A missing cap is not zero. | Track `calls` for finite paired budgets. |
 | Helper count | When set, `max_children` bounds direct grants per project and parent edge. Count existing grants, including inactive ones, before adding one. | Track optional `helpers` in the same root, movement and remainder objects. Each recorded allocation consumes one parent slot. |
-| Scopes, tools, data classes, domains and hours | Preserve the existing `action_verbs`, `action_classes`, `resources`, `data_classes` and `constraints` comparisons. Tool authority remains represented by the applicable verb and resource scope. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
+| Scopes, tools, data classes, domains and hours | Preserve the existing `action_verbs`, `action_classes`, `resources`, `data_classes` and `constraints` comparisons. Tool authority is the applicable verb and resource scope, narrowed by the optional `tools` constraint in §2.2. Narrow allowed sets, retain or extend domain denials and keep allowed hours inside the parent interval in the same time zone. | No balance or new comparator. |
 
 The grant path applies allocation enforcement only in the mode above, for a
 child with a parent edge and a budget partition. Spawn-time helper enforcement
@@ -37,6 +37,111 @@ stays in the authority-grant path; the ledger records and proves that decision
 rather than adding a second gate. The root must have a call cap for paired
 conservation events. No token balance is introduced. Keep the customer value pool in
 [Permit to Work v2 §3](permit-to-work-v2.md) separate from AI compute spend.
+
+### 2.1 Explicit zero money, and what one call counts
+
+A grant's budget partition has four fields: `budget_envelope_id`,
+`parent_budget_envelope_id`, `allocated_usd_micros` and `allocated_calls`.
+`allocated_usd_micros` equal to the integer 0, with `allocated_calls` an
+integer of at least 1, is a calls-only partition: the holder may make that
+many calls and may spend no money.
+
+- Zero money is a limit of zero. It never means "unlimited" or "not limited
+  here". There is no mode field and no value for unlimited money.
+- Absent, null, Boolean, fractional or string money is not zero. A reader or
+  issuer MUST refuse it and MUST NOT read it as 0.
+- Zero money with calls absent, null or 0 grants nothing and MUST be refused.
+- A child of a calls-only partition MUST also have zero money, and a call
+  allocation within the parent's.
+- A calls-only slice refuses any call whose cost is positive or unknown. A
+  call that costs money needs a separate envelope and allocation, and leaves
+  the calls-only slice unchanged.
+
+One unit of `allocated_calls` is one authorized call: one decision by the
+issuing boundary, or by a site enforcer holding a lease, to allow one request.
+It is not one physical effect, one provider attempt or one item handled. A
+call that is authorized and then fails still counts, and a single call may
+cause many effects or none. A ledger that conserves calls therefore says
+nothing about how many effects occurred.
+
+A reader that predates this definition can require money of at least 1 and
+reject a calls-only partition. That is the safe result. Issue one only to
+readers known to support it.
+
+### 2.2 Which tools a grant allows
+
+`scope.constraints.tools` is optional. When present, the grant allows only the
+tools it lists:
+
+```json
+"tools": [
+  {"connector": "bayline", "tool": "sim.inspect",
+   "contract": {"destination_sha256": "<64 hex>", "schema_sha256": "<64 hex>",
+                "financial": "none"},
+   "limits": [{"argument": "panel", "values": ["east"]},
+              {"argument": "sample", "minimum": 1, "maximum": 100}]}
+]
+```
+
+- Each entry has `connector` and `tool`, and may have `contract` and `limits`.
+  A connector and tool pair appears once. A list has 1 to 64 entries. `limits`
+  names 1 to 16 arguments, each once. A limit has either `values`, 1 to 64
+  distinct values, or both `minimum` and `maximum`, safe integers that bound a
+  closed range of integers, with `minimum` not above `maximum`. An entry,
+  contract or limit with any other field is malformed.
+- `contract` ties the entry to one tool. `destination_sha256` is the lowercase
+  hexadecimal SHA-256 of the server's address in the normal form
+  `scheme://host:port/path`: lowercase scheme and host, the port always
+  written, `/` for an empty path, and no user information, query or fragment.
+  `schema_sha256` is that of the RFC 8785 bytes of the tool's input schema.
+  `financial` is `none`, the only value defined: a call costs nothing and moves
+  no money. A boundary MUST compare all three with its own record of the tool,
+  and MUST refuse the call when one differs or it cannot establish one.
+- An issuer SHOULD require `contract` for every tool that moves no money. It
+  MUST NOT sign an entry without one while two servers offer that tool under
+  the same connector, and it MUST NOT sign `none` for a tool that may move
+  money.
+- Connector, tool and argument names are 1 to 256 printable ASCII characters
+  with no spaces, so a person reviewing the grant sees exactly what is signed.
+  Two arguments of one tool MUST NOT have names that differ only by case.
+- A value is text of 1 to 256 characters, a Boolean or a safe integer. Comparison is exact and typed: no case folding, trimming or
+  aliases, and `true` is not `1`.
+- A limited argument MUST be present in the call, at the top level of its
+  arguments, with a listed value or an integer in the range. An argument the entry does not name is not
+  limited. The issuer of a grant is responsible for naming every argument that
+  selects the target.
+- A call to a tool with limited arguments MUST be refused when it carries an
+  argument whose name differs from a limited one only by case (Unicode simple
+  case folding), because some tools read both as one argument. Where the tool
+  receives the caller's own JSON, a call that repeats a key at any depth MUST
+  be refused for the same reason.
+- Absent means the grant does not limit tools. An empty or malformed value
+  permits nothing: an issuer MUST refuse it and a reader MUST NOT read it as
+  "no limit".
+- `connector` is the identity the enforcing boundary registered or pinned for
+  the tool's server, never one the caller states. It can name a kind of server
+  rather than one server. For an entry without `contract`, a boundary MUST
+  refuse the call while two servers offer the tool under that connector. A
+  boundary that cannot establish the tool, or an argument the grant limits,
+  MUST refuse the call.
+- A child of a grant with `tools` MUST carry `tools`. Each of its entries MUST
+  match a parent entry, MUST carry the same `contract` when the parent entry
+  has one, and MUST limit each argument the parent limits to the same values or
+  fewer. A child may add a contract or limits.
+- An agent may hold several live grants. While one that carries `tools` is
+  live, the issuing boundary MUST use it before one that does not, and it MUST
+  refuse an agent that has no live grant.
+- Every grant in the chain applies. Beside the listed tools, such a grant
+  allows only model calls and agent or authority management, and only when its
+  `action_verbs` name them.
+
+A verifier that checks the chain confirms that no child widened its parent's
+list. It does not confirm which arguments an online call had: the Permit
+carries their hash. A site journal carries each request, so there the
+arguments are checked again.
+
+A reader that predates this definition rejects the constraint as unknown. That
+is the safe result. Issue one only to readers known to support it.
 
 ## 3. Taking, spending and returning a slice
 

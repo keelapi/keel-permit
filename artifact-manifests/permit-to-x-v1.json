@@ -1791,6 +1791,36 @@
       "id": "keel.permit.generate_text_exact_facts.v2.test_vectors",
       "path": "fact_profiles/test-vectors/generate-text-v2.json",
       "sha256": "9557d90d7f6f32c55453356c506be381f5e9098289403b2729fa1220b98d469b"
+    },
+    {
+      "id": "keel.permit.semantic_selector_registry.v27",
+      "path": "semantic_registry/v27.json",
+      "sha256": "a57db0c77e943f2960005c49a465ffe9d062e18297a58a9761f998236a2d75a0"
+    },
+    {
+      "id": "keel.permit.semantic_selector_registry.v27.schema",
+      "path": "semantic_registry/v27.schema.json",
+      "sha256": "9f0c19b489ba51daa9d2a906bba17c622c7b5da3ed2edbfd37a4defee9439ef6"
+    },
+    {
+      "id": "keel.permit.fact_profile_registry.v24",
+      "path": "fact_profiles/v24.json",
+      "sha256": "8af2e271fae34eb96c9c853568a8be338a01fe710582681ef2fefc81771817f9"
+    },
+    {
+      "id": "keel.permit.fact_profile_registry.v24.schema",
+      "path": "fact_profiles/v24.schema.json",
+      "sha256": "67569e56420fcd37aca48897043ff23d8979691808a914e08d65914b9394386e"
+    },
+    {
+      "id": "keel.permit.delegate_exact_facts.v2.schema",
+      "path": "schemas/delegate-exact-facts-v2.schema.json",
+      "sha256": "f286fc16688bc9caf05f03f500ee1de05e95fd4a0c47097930f3e8c67bcf42b3"
+    },
+    {
+      "id": "keel.permit.delegate_exact_facts.v2.test_vectors",
+      "path": "fact_profiles/test-vectors/delegate-v2.json",
+      "sha256": "56598b4b78563533a8c9ff1206a032d04e71a2adf09081d27636d214383cd7af"
     }
   ]
 }

@@ -8,6 +8,35 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 - No unreleased changes.
 
+## [1.27.0] — 2026-12-22
+
+### Added
+
+- Define the calls-only budget partition in Permit Chain v2 §2.1: explicit
+  integer 0 money with at least one call means no money at all, never
+  unlimited, and absent or null money is never read as 0. One call unit is
+  one authorized call, not one physical effect. No schema, registry or wire
+  format changes.
+
+- Define the optional `tools` constraint in Permit Chain v2 §2.2: a grant can
+  list the tools it allows and the values their arguments may take. Matching is
+  exact, a child can only narrow the list, and an empty or malformed list
+  permits nothing. An entry can name its tool's server and input schema by
+  digest and state that a call costs nothing (`contract`), and an argument can
+  be limited to a closed range of integers. A connector name alone does not say
+  which server is meant, so an entry without a contract is refused while two
+  servers offer the tool.
+
+- Add delegate exact facts v2 (`keel.facts.delegate_exact.v2`), built by
+  `tools/build_delegate_v2_registries.py`: fact profiles v24 (every v23
+  profile unchanged, one added) and selector v27 (v26 with the delegate
+  selector naming the v2 profile). v2 states money in USD micros
+  (`allocated_usd_micros`) and the call limit (`allocated_calls`), states
+  `maximum_uses` only when asked for, and says whether the delegation carries
+  a budget at all (`has_budget_partition`). It says whether the grant limits
+  tools (`has_tool_limits`) and lists them (`delegated_tools`). v1 is
+  unchanged.
+
 ## [1.26.0] — 2026-12-18
 
 ### Added
