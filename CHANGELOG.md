@@ -6,6 +6,10 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 ## Unreleased
 
+- No unreleased changes.
+
+## [1.27.0] — 2026-12-22
+
 ### Added
 
 - Define the calls-only budget partition in Permit Chain v2 §2.1: explicit
