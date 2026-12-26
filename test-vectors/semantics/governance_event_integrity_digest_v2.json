@@ -1,0 +1,158 @@
+{
+  "semantic_artifact_id": "keel.governance_event.integrity_digest.v2",
+  "cases": [
+    {
+      "name": "both_null",
+      "input": {
+        "event": {
+          "actor_id": "actor_123",
+          "actor_type": "api_key",
+          "category": "permit",
+          "decision": "deny",
+          "event_id": "gev_integrity_001",
+          "event_type": "permit.delegated_denied",
+          "lineage_type": null,
+          "model": "gpt-4o-mini",
+          "occurred_at": "2026-05-20T12:00:00.000000+00:00",
+          "operation": "ai.generate.summary",
+          "outcome": "denied",
+          "payload_json": {
+            "failed_fields": [
+              "providers"
+            ],
+            "reason_code": "authority_envelope.scope_broadened"
+          },
+          "permit_id": "permit_123",
+          "project_id": "00000000-0000-0000-0000-000000000001",
+          "project_name": "Keel test project",
+          "provider": "openai",
+          "request_id": "req_123",
+          "resource_id": "delegation_123",
+          "resource_type": "permit_delegation",
+          "schema_version": 1,
+          "severity": "warning",
+          "source_stage": "permit",
+          "span_id": "span_123",
+          "surface": "api",
+          "trace_id": "trace_123",
+          "session_id": null,
+          "caller_event_id": null
+        },
+        "covered_events": [
+          {
+            "event_id": "gev_integrity_001",
+            "event_type": "permit.delegated_denied",
+            "event_hash": "11c717fb721505dea5d4d30f1f043a5552f564f4ea1bb53cb948907faab33a49"
+          }
+        ]
+      },
+      "output": {
+        "event_hash": "11c717fb721505dea5d4d30f1f043a5552f564f4ea1bb53cb948907faab33a49",
+        "batch_hash": "80a044fcb188ae8d5aa3f5de5dae4caceacb5b1a0fc00d7c4884497dc848af9f",
+        "event_hash_under_v1": "a220e2d4fe2c1d728c124e5db2a7fdd9ae3e2ca64f81d40d76f434987b96658e"
+      }
+    },
+    {
+      "name": "both_set",
+      "input": {
+        "event": {
+          "actor_id": "actor_123",
+          "actor_type": "api_key",
+          "category": "permit",
+          "decision": "deny",
+          "event_id": "gev_integrity_001",
+          "event_type": "permit.delegated_denied",
+          "lineage_type": null,
+          "model": "gpt-4o-mini",
+          "occurred_at": "2026-05-20T12:00:00.000000+00:00",
+          "operation": "ai.generate.summary",
+          "outcome": "denied",
+          "payload_json": {
+            "failed_fields": [
+              "providers"
+            ],
+            "reason_code": "authority_envelope.scope_broadened"
+          },
+          "permit_id": "permit_123",
+          "project_id": "00000000-0000-0000-0000-000000000001",
+          "project_name": "Keel test project",
+          "provider": "openai",
+          "request_id": "req_123",
+          "resource_id": "delegation_123",
+          "resource_type": "permit_delegation",
+          "schema_version": 1,
+          "severity": "warning",
+          "source_stage": "permit",
+          "span_id": "span_123",
+          "surface": "api",
+          "trace_id": "trace_123",
+          "session_id": "sess_123",
+          "caller_event_id": "caller_evt_123"
+        },
+        "covered_events": [
+          {
+            "event_id": "gev_integrity_001",
+            "event_type": "permit.delegated_denied",
+            "event_hash": "d0dffc59a29df3623fd72c5174e63c268f28619ece938844526affb8c514728e"
+          }
+        ]
+      },
+      "output": {
+        "event_hash": "d0dffc59a29df3623fd72c5174e63c268f28619ece938844526affb8c514728e",
+        "batch_hash": "22d9ee30baf2549b3a3eaf0cdc9cd92746598a4b6a95414fb535ec189d909913",
+        "event_hash_under_v1": "a220e2d4fe2c1d728c124e5db2a7fdd9ae3e2ca64f81d40d76f434987b96658e"
+      }
+    },
+    {
+      "name": "session_only",
+      "input": {
+        "event": {
+          "actor_id": "actor_123",
+          "actor_type": "api_key",
+          "category": "permit",
+          "decision": "deny",
+          "event_id": "gev_integrity_001",
+          "event_type": "permit.delegated_denied",
+          "lineage_type": null,
+          "model": "gpt-4o-mini",
+          "occurred_at": "2026-05-20T12:00:00.000000+00:00",
+          "operation": "ai.generate.summary",
+          "outcome": "denied",
+          "payload_json": {
+            "failed_fields": [
+              "providers"
+            ],
+            "reason_code": "authority_envelope.scope_broadened"
+          },
+          "permit_id": "permit_123",
+          "project_id": "00000000-0000-0000-0000-000000000001",
+          "project_name": "Keel test project",
+          "provider": "openai",
+          "request_id": "req_123",
+          "resource_id": "delegation_123",
+          "resource_type": "permit_delegation",
+          "schema_version": 1,
+          "severity": "warning",
+          "source_stage": "permit",
+          "span_id": "span_123",
+          "surface": "api",
+          "trace_id": "trace_123",
+          "session_id": "sess_123",
+          "caller_event_id": null
+        },
+        "covered_events": [
+          {
+            "event_id": "gev_integrity_001",
+            "event_type": "permit.delegated_denied",
+            "event_hash": "a731d733ad88034fc04e3978d1219152364efe42ac7bc4766e5ede370f892e2e"
+          }
+        ]
+      },
+      "output": {
+        "event_hash": "a731d733ad88034fc04e3978d1219152364efe42ac7bc4766e5ede370f892e2e",
+        "batch_hash": "8916fa6753596af9c09c31612bcf88743479121daecedad2e91083eafce3c9a7",
+        "event_hash_under_v1": "a220e2d4fe2c1d728c124e5db2a7fdd9ae3e2ca64f81d40d76f434987b96658e"
+      }
+    }
+  ]
+}

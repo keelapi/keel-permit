@@ -8,6 +8,24 @@ The spec document follows [Semantic Versioning](https://semver.org/). Wire forma
 
 - No unreleased changes.
 
+## [1.28.0] — 2026-12-26
+
+### Added
+
+- Add the governance-event integrity-digest recipe v2
+  (`keel.governance_event.integrity_digest.v2`). It hashes `session_id` and
+  `caller_event_id` as well, which Keel has done since 2026-05-23. v1 left them
+  out, so a genuine event could be reported as altered. v1 is unchanged, and
+  evidence that pins it is still read with it. Verifier claims v0 §7.1 says how to
+  choose between the two when evidence pins neither.
+  `tools/check_integrity_digest_recipes.py` recomputes the vectors of both.
+
+### Repository
+
+- Workflows pin every action to a full commit and pass values to shell steps
+  through the environment. The release workflow accepts only a `vX.Y.Z` tag.
+  `tools/check_workflows.py` checks this in CI. No specification change.
+
 ## [1.27.0] — 2026-12-22
 
 ### Added

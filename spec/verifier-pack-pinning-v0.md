@@ -140,7 +140,13 @@ It expands to these base components:
 | `keel.checkpoint.tsa_imprint.v1` | `sha256:a4e02133537a190c3795737beb4bb2ddf823cd09d5b6dcba43c682fb9e37d79e` |
 | `authority-envelope.v0` | `sha256:a2505ac94f27c1d0096fa977f25be699fa00a9ff507a0c4cbe0d1edf2e44cee2` |
 
-Permit-chain delegation-denial verification requires both `keel.governance_event.integrity_digest.v1` and the existing `authority-envelope.v0` comparator as real semantic dependencies. The comparator bytes live at `comparator_registry/v0.json` and are allowlisted under the hash listed above.
+Permit-chain delegation-denial verification requires a governance-event integrity-digest recipe and the existing `authority-envelope.v0` comparator as real semantic dependencies. The comparator bytes live at `comparator_registry/v0.json` and are allowlisted under the hash listed above.
+
+The integrity-digest recipe is `keel.governance_event.integrity_digest.v1` or
+`keel.governance_event.integrity_digest.v2`, whose hash is
+`sha256:9a90cbea7cbedae38485c91d10bff57030c2c35252b63d4a49cdebd394b49513`.
+The legacy profile keeps naming only v1. Unpinned delegation-denial evidence is
+checked against both, as `verifier-claims-v0.md` section 7.1 states.
 
 ## 6. Resolver failure mapping
 
