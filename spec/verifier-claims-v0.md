@@ -107,8 +107,8 @@ new registry version.
 This claim adjudicates whether a supplied `permit.delegated_denied` governance
 event was correctly denied under pinned permit-chain semantics. The verifier
 MUST evaluate this claim with the pinned `keel.governance_chain.record_hash.v1`,
-`keel.governance_event.integrity_digest.v1`, and `authority-envelope.v0`
-artifacts. Missing pins resolve before claim logic as
+the pinned governance-event integrity-digest recipe (see 7.1), and the pinned
+`authority-envelope.v0` artifacts. Missing pins resolve before claim logic as
 `insufficient_evidence`; unknown artifact hashes resolve as
 `unverifiable_scope`.
 
@@ -133,6 +133,36 @@ Required evidence inputs:
   `reason_code == "authority_envelope.parent_missing"` with
   `failed_fields` containing `authority_envelope`.
 
+### 7.1 Integrity-digest recipes
+
+Two recipes are published. They differ in one point: v2 also hashes
+`session_id` and `caller_event_id`, null or not.
+
+- `keel.governance_event.integrity_digest.v1`
+- `keel.governance_event.integrity_digest.v2`: what Keel has recorded since
+  2026-05-23. The stored digest does not name its recipe.
+
+A pack MUST pin at least one of them. A verifier uses only the recipes the pack
+pins. Evidence without `claim_set` and `semantics_pins` MUST be checked against
+both; this is the one place where the legacy profile, which names v1, is
+extended. The result MUST name the recipe that matched.
+
+- If only v1 matches and the event states a non-null `session_id` or
+  `caller_event_id`, the result MUST say that the digest does not cover them.
+- If no pinned recipe matches and the other published recipe does, the pin names
+  the wrong recipe. The result is `insufficient_evidence`
+  (`payload_integrity_recipe_mismatch`), and the event is not reported as
+  altered.
+- If v2 is one of the recipes to check, none matches, and the event leaves out a
+  field that v2 hashes, the hash cannot be recomputed. The result is
+  `insufficient_evidence` (`payload_integrity_fields:<fields>`).
+- Otherwise a digest that does not match is `disproved`
+  (`payload_integrity_mismatch`).
+
+An event with record hash v2 also hashes a random value that is never exported.
+Its digest cannot be recomputed from evidence. Its record hash covers the payload
+instead.
+
 Verdict schema:
 
 - `supported`: the strict chain prefix verifies, the integrity digest covers the
@@ -155,6 +185,7 @@ applicable, `event_id`, `failed_fields`, `comparison_details`,
 Failure modes include `chain_events`, `chain_field:<field>`,
 `contiguous_chain_prefix`, `prev_hash_mismatch`, `record_hash_mismatch`,
 `payload_integrity_digest`, `payload_integrity_mismatch`,
+`payload_integrity_recipe_mismatch`, `payload_integrity_fields:<fields>`,
 `integrity_digest_batch_hash_mismatch`, `integrity_digest_resource_mismatch`,
 `integrity_digest_count_mismatch`, `unsupported_authority_envelope_version`,
 `comparable_authority_envelopes`, `comparator_allows_child_authority`, and
